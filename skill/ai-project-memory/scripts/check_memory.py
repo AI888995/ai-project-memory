@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 HEADER = re.compile(r'^#{1,6}\s+(\d{4}-\d{2}-\d{2})[ T]\d{2}:\d{2}:\d{2}\b', re.M)
+ID = re.compile(r'LOG-\d{8}-\d{6}-[A-Za-z0-9_-]+')
 ID_LINE = re.compile(r'(?m)^\s*(?:[-*]\s+)?(?:\*\*)?日志\s*ID\s*[:：](?:\*\*)?\s*`?(LOG-\d{8}-\d{6}-[A-Za-z0-9_-]+)')
 CORE = ('README.md','PROJECT.md','STATUS.md','TASKS.md','HANDOVER.md','CHANGELOG.md')
 
@@ -25,6 +26,7 @@ def records(p):
         if not match:
             old += 1
             continue
+        # Remove an optional Markdown separator at the end of an entry.
         block = re.sub(r'\n\s*---\s*$', '', block).strip()
         result.append((match.group(1),h.group(1)[:7],block))
     return result, old

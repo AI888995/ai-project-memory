@@ -1,25 +1,17 @@
 # 项目共享记忆索引
+- 项目根目录：当前项目（不使用其他项目的绝对路径）
+- 时区：待确认
+- 规则入口：AGENTS.md 或已验证的兼容入口
+- 日志策略：主日志和月度归档双写；月度创建权限按原项目规则
+- 历史分析范围：待填实际已读和未读范围
+- 工具接入及验证状态：待记录实际结果
 
-- 项目时区：
-- 最近核对时间：
-- 规则入口：项目根目录 AGENTS.md（按工具能力加载）
-- 当前状态：STATUS.md
-- 当前任务：TASKS.md
-- 最新交接：HANDOVER.md
-- 开发日志：CHANGELOG.md；完整月度历史：CHANGELOG/YYYY-MM.md
-- 项目背景：PROJECT.md
-- 技术架构：ARCHITECTURE.md（如适用）
-- 需求：REQUIREMENTS.md（如适用）
-- 设计规范：DESIGN.md（如适用）
-- 用户偏好：PREFERENCES.md（如适用）
-- 决策：DECISIONS.md（如适用）
-- 问题：ISSUES.md（如适用）
-- 环境：ENVIRONMENT.md（如适用）
-- 模块记忆：modules/
-- 任务过程：sessions/
-- 长期政策：policy/
-- 存储策略：STORAGE-POLICY.json
-- 临时文件：项目根目录 AI临时目录文件/（可丢弃）
-- 更新备份：项目根目录 AI更新备份/（受控保留）
+## 必读
+PROJECT.md、STATUS.md、HANDOVER.md、相关 TASKS.md、CHANGELOG.md。
+## 按需读取
+CHANGELOG/YYYY-MM.md、sessions/、modules/ 及实际存在的长期记忆文件。
+## 持续维护
+任务开始前恢复，修改前保存任务要求，关键阶段保存，结束时核对并更新；未验证不写通过；Git 可选；不得保存敏感凭证。发生冲突不覆盖。按项目规则及 ai-project-memory Skill 的实际流程执行。
 
-本文件仅索引，不替代历史日志。说明已分析和尚未分析的历史范围，未知信息标记待确认。
+## 存储位置
+根目录 `AI临时目录文件/` 与 `AI更新备份/` 为独立可清理区域，均不属于本记忆目录。策略见 `STORAGE-POLICY.json` 与 `policy/storage.md`。禁止按容量清理本目录、历史日志和唯一成果。
