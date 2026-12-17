@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "cleanup_mode": "preview",
+  "temporary": {"retention_days": 7, "soft_limit_mib": 512},
+  "backup": {"retention_days": 14, "soft_limit_mib": 2048, "keep_latest_normal": 3, "max_normal_sets": 10},
+  "minimum_free_mib": 5120
+}
