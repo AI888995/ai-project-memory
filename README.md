@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/Version-4.5-brightgreen.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/Version-4.6-brightgreen.svg)](CHANGELOG.md)
 
 **AI 项目共享记忆管理助手**
 
@@ -10,11 +10,33 @@
 
 > **让记忆跟着项目走，而不是跟着某个 AI 工具或账号走。**
 >
-> 当前版本：**V4.5** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
+> 当前版本：**V4.6** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
 
-[下载 V4.5 完整安装包](https://github.com/AI888995/ai-project-memory/releases/download/v4.5/ai-project-memory-v4.5.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
+[下载 V4.6 完整安装包](releases/ai-project-memory-v4.6.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
 
 ---
+
+## V4.6 新增：长期记忆治理与多 AI 协作
+
+| 优化 | 实际功能 |
+| --- | --- |
+| 四层上下文 | L0 完整规则、L1 热记忆、L2 模块/正式文档、L3 历史；按任务取证，不默认读取全量历史 |
+| 上下文预算 | 默认 16,384 UTF-8 字节，可调 4,096–65,536；路径、行号、跳过及省略提示；Token 仅粗估 |
+| 摘要来源校验 | 记录已核对来源 SHA-256；摘要或声明来源变化即停用旧摘要，原始历史不删除 |
+| 多 AI 认领 | 同一任务、父子路径/重叠范围互斥；互不重叠任务可并行 |
+| 续约与释放 | 超期仅提醒，不自动抢占；释放保留历史；并发认领用项目短锁 |
+| 公共记忆冲突保护 | 对 STATUS/TASKS/HANDOVER/DIGEST 使用原文件指纹及审核草稿比较发布，拒绝覆盖中途修改 |
+| 可视化与兼容 | doctor/离线控制台显示摘要封签、活动/超期认领；保留 V4.5 全部能力、无 Git 和无 Python 工作流 |
+
+```bash
+python scripts/memory_context.py --project "D:/Project" context --task TASK-001 --query "订单 审批" --budget-bytes 16384
+python scripts/memory_context.py --project "D:/Project" digest-status
+python scripts/memory_coordination.py --project "D:/Project" list
+python scripts/memory_coordination.py --project "D:/Project" claim --task TASK-001 --actor Codex-A --scope src/orders
+```
+
+认领默认预览，确认实际范围后加 --apply。使用同一真实项目目录和可靠文件系统，全部编辑者遵守合作式规则；不同本地副本、同步盘或未遵循约定的写入者不保证互斥。禁止把上下文预算当作跳过必要规则的理由；真实 Token 数由对应模型计算。正式日志依旧由单写者按原规则双写。
+[分层上下文与摘要封签](skill/ai-project-memory/references/context-v46.md) · [多 AI 协作与指纹发布](skill/ai-project-memory/references/coordination-v46.md) · [本地可复现演示](examples/context_demo.py)
 
 ## V4.5 新增：项目记忆控制台与一键辅助
 
@@ -130,11 +152,11 @@ flowchart TD
 
 ### 1. 获取完整 Skill
 
-- **[下载 ai-project-memory-v4.5.zip](https://github.com/AI888995/ai-project-memory/releases/download/v4.5/ai-project-memory-v4.5.zip)**
+- **[下载 ai-project-memory-v4.6.zip](releases/ai-project-memory-v4.6.zip)**
 - [查看 SKILL.md](skill/ai-project-memory/SKILL.md)
 - [查看安装包内使用说明](skill/ai-project-memory/README.md)
 
-安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.5.zip) 下载原始文件。
+安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.6.zip) 下载原始文件。
 
 解压后保留完整的 `ai-project-memory/` 文件夹，不要只提取 `SKILL.md`：
 
@@ -206,7 +228,7 @@ npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-
 已有 V4.1 或早期版本的项目，更新完整 Skill 包后使用下面的提示词即可。已有项目记忆、历史日志、任务和备份策略均保留：
 
 ```text
-使用 ai-project-memory V4.5 接管或升级当前已有项目。
+使用 ai-project-memory V4.6 接管或升级当前已有项目。
 
 先盘点项目现有代码/成果、需求文档、各模块功能说明、API、
 数据库脚本、CHANGELOG、项目规则、旧 AI 记忆及未完成任务。
@@ -641,9 +663,9 @@ python scripts/memory_workflow.py --project "D:/Project" review
 
 ## 十四、版本与反馈
 
-当前版本 **V4.5** 增加项目管理工具、离线仪表盘、只读检查及安全恢复预览，延续 V4.4 的双语发布与可验证打包。继承 V4.3 检查点、交接验证、文档映射检查、历史检索与摘要整理，V4.2 已有项目接管、docs 正式文档及 V4.1 存储治理。
+当前版本 **V4.6** 新增分层上下文检索、摘要来源校验、任务/路径认领、公共记忆比较发布和协作状态提示。保留 V4.5 的项目管理工具、离线仪表盘、只读检查及安全恢复预览及 V4.4 的双语发布与可验证打包。继承 V4.3 检查点、交接验证、文档映射检查、历史检索与摘要整理，V4.2 已有项目接管、docs 正式文档及 V4.1 存储治理。
 
-旧版安装包：[V4.4](releases/ai-project-memory-v4.4.zip) · [V4.3](releases/ai-project-memory-v4.3.zip) · [V4.2](releases/ai-project-memory-v4.2.zip) · [V4.1](releases/ai-project-memory-v4.1.zip)。
+旧版安装包：[V4.5](releases/ai-project-memory-v4.5.zip) · [V4.4](releases/ai-project-memory-v4.4.zip) · [V4.3](releases/ai-project-memory-v4.3.zip) · [V4.2](releases/ai-project-memory-v4.2.zip) · [V4.1](releases/ai-project-memory-v4.1.zip)。
 
 [GitHub Releases](https://github.com/AI888995/ai-project-memory/releases) · [参与贡献](CONTRIBUTING.md) · [项目发布与推广指引](docs/PUBLISHING.md) · [MIT 许可证](LICENSE)
 

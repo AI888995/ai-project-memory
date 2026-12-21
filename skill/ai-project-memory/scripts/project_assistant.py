@@ -143,13 +143,14 @@ def init_plan(root, with_docs=False):
     copies.update({
         ".ai-memory/STORAGE-POLICY.json": TEMPLATES / "STORAGE-POLICY.json",
         ".ai-memory/IMPORT-REPORT.md": TEMPLATES / "IMPORT-REPORT.md",
+        ".ai-memory/MEMORY-DIGEST.md": TEMPLATES / "MEMORY-DIGEST.md",
         "docs/README.md": TEMPLATES / "DOCS-README.md",
         TEMP + "/README.md": TEMPLATES / "TEMP-README.md",
         BACKUP + "/README.md": TEMPLATES / "BACKUP-README.md",
         "AGENTS.md": TEMPLATES / "PROJECT-RULES.md",
     })
     for name in ("changelog.md", "lifecycle.md", "maintenance.md", "storage.md",
-                 "project-docs.md", "workflow-v43.md", "workspace-v45.md"):
+                 "project-docs.md", "workflow-v43.md", "workspace-v45.md", "context-v46.md", "coordination-v46.md"):
         copies[".ai-memory/policy/" + name] = SKILL / "references" / name
     plan, blocked = [], []
     for rel, want in [(p, "directory") for p in dirs] + [(p, "file") for p in copies]:
@@ -449,7 +450,23 @@ def health(root, scan=False, include_titles=False):
         secret["partial"] = True
     if scan and secret["findings"]:
         issues_add(issues, "warning", ".ai-memory / docs", "发现疑似凭证模式；请私下检查，必要时撤销和替换。")
-    return {"generated_at": stamp(), "core_present": present, "core_expected": len(core), "issues": issues,
+    from memory_context import digest_status
+    from memory_coordination import claims, with_overdue, Problem as CoordinationProblem
+    from memory_workflow import WorkflowError
+    digest = digest_status(root)
+    coord = {"active":None,"overdue":None,"registry":"unverified"}
+    try:
+        active = [with_overdue(c) for c in claims(root)]
+        coord = {"active":len(active),"overdue":sum(c["overdue"] for c in active),"registry":"checked"}
+        if coord["overdue"]:
+            issues_add(issues,"warning",".ai-memory/coordination/active","存在超期认领；核对执行者与文件，不自动回收。")
+        if checked(root,".ai-memory/coordination/.writer-lock")[1]!="missing":
+            issues_add(issues,"warning",".ai-memory/coordination/.writer-lock","存在短时写入锁；核查活动写入，不擅自移除。")
+    except (CoordinationProblem,WorkflowError,Problem,OSError,ValueError,TypeError,KeyError):
+        issues_add(issues,"warning",".ai-memory/coordination","认领记录未能核验；停止并行写入并人工检查。")
+    if digest["status"] in ("stale","invalid"):
+        issues_add(issues,"warning",".ai-memory/context","摘要来源变化或无法核验；不使用旧摘要作为当前事实。")
+    return {"generated_at": stamp(), "context":{"digest_status":digest["status"]},"coordination":coord, "core_present": present, "core_expected": len(core), "issues": issues,
             "issue_counts": dict(Counter(i["severity"] for i in issues)), "tasks": tasks, "logs": logs,
             "docs": summaries["docs"], "memory": summaries[".ai-memory"], "storage": storage, "disk_free_bytes": free,
             "tools": tools, "secret_scan": secret,

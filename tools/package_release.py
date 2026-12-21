@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skill" / "ai-project-memory"
-VERSION = "4.5"
+VERSION = "4.6"
 
 def source_files():
     paths = {}
@@ -50,7 +50,7 @@ def main():
         paths = source_files()
         if paths["ai-project-memory/LICENSE"] != (ROOT / "LICENSE").read_bytes():
             raise ValueError("Root and skill licenses differ")
-        for required in ("SKILL.md", "README.md", "LICENSE", "references/workflow-v43.md", "scripts/memory_workflow.py", "scripts/project_assistant.py", "scripts/render_dashboard.py", "references/workspace-v45.md"):
+        for required in ("SKILL.md", "README.md", "LICENSE", "references/workflow-v43.md", "scripts/memory_workflow.py", "scripts/project_assistant.py", "scripts/render_dashboard.py", "references/workspace-v45.md", "references/context-v46.md", "references/coordination-v46.md", "scripts/memory_context.py", "scripts/memory_coordination.py"):
             if "ai-project-memory/" + required not in paths:
                 raise ValueError("Required file missing: " + required)
         folder = ROOT / "releases"

@@ -46,3 +46,5 @@ python scripts/memory_workflow.py --project "D:/Project" review
 ## 自动触发的适配与限制
 
 持续项目规则是通用方案；可在实际支持 Hooks 的工具中选择预置接口。参照 references/adapters.md 和 assets/hooks/session-context.example.json。在授权的项目信任设置内启用，替换绝对项目及脚本路径，合并而非覆盖既有 Hooks；不要安装为用户级/全局钩子。SessionStart 提示恢复，UserPromptSubmit 提示实际任务的保存流程；仅返回固定说明，不读取或归档 prompt、transcript、tool 输入或输出。关键阶段的真实摘要仍由 AI 在任务进行中主动填写（或用户调用 checkpoint）。不自动阻断会话，不使用 Stop 事件制造循环，不保证崩溃时触发。实际验证两个不同工具读取同一项目、写入检查点及复核回执后方可标记相应集成已验证。
+
+V4.6 按 context-v46.md 优先使用有预算的任务相关检索，不默认展开全部最近日志及检查点；重要约束、当前任务原文及具体证据仍须阅读。并行修改前按 coordination-v46.md 认领及核对范围，公共投影使用指纹比较发布，正式日志由指定单写者双写；独立检查点/接收回执仍继续使用。

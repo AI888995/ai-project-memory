@@ -20,3 +20,12 @@ python examples/dashboard_demo.py --output demo.html
 ```
 
 第二条命令把真实脚本生成的虚构项目仪表盘保存到指定 HTML（不覆盖已有文件），用浏览器本地打开。也可下载仓库内的 [dashboard-preview.html](dashboard-preview.html)。示例的数据不是来自真实客户或客户端。
+
+
+## V4.6 上下文与协作演示 / Context and coordination demo
+
+```bash
+python examples/context_demo.py
+```
+
+实际 CLI 在虚构临时项目中创建大量历史资料，生成有限大小上下文、验证重叠认领拒绝及独立范围可认领；打印 UTF-8 字节和粗估 Token，而非真实计费。不会访问现实项目或真实 AI 客户端。

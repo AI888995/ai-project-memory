@@ -30,3 +30,5 @@ V4.3 接管时额外将 workflow-v43.md 纳入 policy/，合并检查点、恢�
 ## V4.5 可选缺失骨架初始化
 
 参见 [项目管理辅助工具](workspace-v45.md)。`init` 先预览，确认后 `--apply` 排他创建缺失模板与目录；已有文件内容完全保留。旧项目仍执行上述盘点、核验、迁移授权和真实基线填写流程；对已存在的 policy、AGENTS 和索引按实际内容合并新增入口，而非改写。没有 Python 按相同规则手工执行。
+
+V4.6 升级：先核对已有规则和 docs，保留所有历史、任务与旧脚本。通过 project_assistant init 预览并补缺失的 MEMORY-DIGEST.md 和 V4.6 policy；手工审查合并原有 AGENTS/README/生命周期（不覆盖旧规则）。按 context-v46.md 维护有来源的摘要；协调记录目录在首个认领时安全创建。两种机制均可选，不强制安装依赖。

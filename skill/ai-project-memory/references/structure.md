@@ -60,3 +60,5 @@
 根目录 docs/ 与索引必须建立或合并；子目录按项目类型及已有命名规则启用，正式资料以 docs 索引及权威原路径为准。记忆内的架构、需求、设计和模块文件保存决策、状态与链接，不重复正式文档全文。详见 project-docs.md；docs 及正式成果永不属于容量清理目标。
 
 V4.3 检查点与回执只由实际阶段产生，保留原始历史；按 workflow-v43.md 检查点不替代任务、正式日志或备份，摘要不删除或重写原始资料。
+
+V4.6 可选目录：.ai-memory/context/DIGEST-SOURCES.json（摘要来源指纹）、.ai-memory/coordination/active/（活动认领）、.ai-memory/coordination/history/（释放记录）、.ai-memory/coordination/.writer-lock/（短写锁，崩溃后人工核验）。不参与容量清理；旧项目仅增量补缺，现有记忆不移动或覆盖。

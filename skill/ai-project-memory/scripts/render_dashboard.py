@@ -91,13 +91,18 @@ def render(d, titles):
     doc_rows=[tr([e(x),chip("已统计" if s["exists"] else "目录缺失","good" if s["exists"] and not s["partial"] else "warn"),e(s["files"]),e(size(s["bytes"])),e("部分统计" if s["partial"] else "已统计普通文件")]) for x,s in ((".ai-memory",d["memory"]),("docs",d["docs"]))]
     tool_rows=[tr([e(x["candidate"]),e(x["path"]),chip("待实测","warn")]) for x in d["tools"]["found"]]
     backup_rows=[tr([e(x["path"]),e(x["category"]),chip("清单一致" if x.get("inventory_matches") else "待核对","good" if x.get("inventory_matches") else "warn"),e(size(x.get("bytes"))),e("有" if x.get("has_recovery_notes") else "未核对/无")]) for x in d["backups"]["sets"]]
-    menu=[("overview","总览"),("health","项目检查"),("tasks","任务状态"),("logs","修改日志"),("docs","正式文档"),("storage","存储与备份"),("tools","工具接入")]
+    menu=[("overview","总览"),("health","项目检查"),("coordination","记忆与协作"),("tasks","任务状态"),("logs","修改日志"),("docs","正式文档"),("storage","存储与备份"),("tools","工具接入")]
     nav=''.join('<a href="#'+k+'"><span class="dot"></span>'+v+'</a>' for k,v in menu)
     content=''.join([
-        '<header id="overview"><div><h1>项目记忆控制台</h1><p>项目本地快照 · AI Project Memory Manager V4.5</p></div><div class="timestamp">生成时间（UTC）<br>'+e(d["generated_at"])+'</div></header>',
+        '<header id="overview"><div><h1>项目记忆控制台</h1><p>项目本地快照 · AI Project Memory Manager V4.6</p></div><div class="timestamp">生成时间（UTC）<br>'+e(d["generated_at"])+'</div></header>',
         '<div class="banner">离线只读快照；不会自动同步、修复或清理。'+("显示任务与日志标题，可能包含项目机密，请勿外传。" if titles else "元数据模式：不嵌入任务标题、日志摘要或正文。")+' 重新运行 dashboard 命令更新。</div>',
         '<div class="grid4">'+metric("核心文件",str(d["core_present"])+"/"+str(d["core_expected"]),"仅检查存在且非空")+metric("已识别任务",total,"结构化任务表")+metric("待核对 / 错误",count.get("warning",0)+count.get("error",0),str(count.get("error",0))+" 项结构/日志错误")+metric("月度日志 ID",logs["archive_ids"],str(logs["files_checked"])+" 份日志已读取")+'</div>',
         '<div class="columns">'+panel("task-breakdown","任务状态分布",bars,padded=True)+panel("storage-summary","存储空间",volumes,padded=True)+'</div>',
+        panel("coordination","长期记忆与多 AI 协作",table(["检查项","当前状态","说明"],[
+            tr([e("摘要封签"),e({"matches_sealed_sources":"来源指纹一致","stale":"待复核","unsealed":"未封签","invalid":"无效"}.get(d.get("context",{}).get("digest_status"),"未检查")),e("仅核对列出的来源指纹")]),
+            tr([e("活动认领"),e(d.get("coordination",{}).get("active","未知")),e("协作约定，非强制锁")]),
+            tr([e("超期认领"),e(d.get("coordination",{}).get("overdue","未知")),e("不会自动释放")])
+        ]),'<small>不展示执行者/范围正文</small>'),
         panel("health","项目健康检查",table(["等级","路径","检查结果"],issue_rows),'<small>结构、日志与存储检查</small>'),
         panel("tasks","任务列表",table(["任务 ID"]+(["标题"] if titles else [])+["状态"],task_rows,'id="task-rows"'),filters),
         panel("logs","最近修改日志",table(["日志时间（原记录）"]+(["标题"] if titles else []),log_rows),'<small>主日志 '+str(logs["main_ids"])+' 个 ID · 月度 '+str(logs["archive_ids"])+' 个 ID</small>'),
@@ -106,4 +111,4 @@ def render(d, titles):
         panel("tools","AI 工具接入候选",table(["工具 / 入口","项目相对路径","实机状态"],tool_rows),'<small>不安装、不修改配置</small>'),
         '<div class="footer">检查提示不代表业务测试、文档完整性或安全审计。敏感信息模式请使用 doctor --scan-secrets（经授权）。</div>'
     ])
-    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>项目记忆控制台</title><style>'+CSS+'</style></head><body><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">M</div><div>项目共享记忆<small>AI Project Memory</small></div></div><nav class="nav" aria-label="页面导航">'+nav+'</nav><div class="bottom">V4.5 · 本地快照<br>不上传项目数据<br>Git 可选</div></aside><main>'+content+'</main></div><script>'+SCRIPT+'</script></body></html>'
+    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>项目记忆控制台</title><style>'+CSS+'</style></head><body><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">M</div><div>项目共享记忆<small>AI Project Memory</small></div></div><nav class="nav" aria-label="页面导航">'+nav+'</nav><div class="bottom">V4.6 · 本地快照<br>不上传项目数据<br>Git 可选</div></aside><main>'+content+'</main></div><script>'+SCRIPT+'</script></body></html>'

@@ -68,7 +68,11 @@ def main():
               "task_id":"TASK-002","category":"normal","created_at":"2026-12-21T00:00:00Z",
               "closed_at":None,"status":"active","disposable":False,"pinned":False,
               "inventory":["src/order.py","recovery.md"]}))
+        coord_script=SCRIPT.parent/"memory_coordination.py"
+        cmd=[sys.executable,"-X","utf8",str(coord_script),"--project",str(root),"claim","--task","TASK-002","--actor","Demo-A","--scope","src/orders","--apply"]
+        subprocess.run(cmd,check=True,capture_output=True)
         status = cli("doctor")
+        assert status["coordination"]["active"] == 1
         assert status["tasks"]["recognized"] == 8
         assert status["logs"]["main_ids"] == status["logs"]["archive_ids"] == 3
         assert not (root / ".git").exists()

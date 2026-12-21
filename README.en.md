@@ -6,9 +6,9 @@
 
 An open, local-file Agent Skill for persistent context, project changelogs, documentation, task handoffs and safe backup management. Use it across AI agents, models, accounts and devices when they have access to the same project.
 
-**V4.5** · [MIT License](LICENSE) · Git optional · Python optional
+**V4.6** · [MIT License](LICENSE) · Git optional · Python optional
 
-[Download V4.5 ZIP](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.5.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
+[Download V4.6 ZIP](releases/ai-project-memory-v4.6.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
 
 ## Why?
 
@@ -21,7 +21,23 @@ When your AI assistant runs out of credits, you switch accounts, start a new con
 - **Safer storage:** temporary files and backups have separate root directories; preview cleanup and protect memory, docs, active work and recovery points.
 - **Optional verification:** checkpoint file hashes, detect modifications, record latest-handoff receipts, search recorded history and flag mapped documentation changes.
 
-## New in V4.5
+## New in V4.6
+
+- Progressive context (rules, hot memory, modules/docs, history) with literal task/keyword lookup and source-line evidence. The JSON output is bounded to 4,096–65,536 UTF-8 bytes (16,384 default); token estimates are rough, not model-specific.
+- Source-hash seal for reviewed memory digests: changes in the digest or declared sources invalidate automatic inclusion. No history is deleted and semantic verification is still required.
+- Cooperative task and path reservations, overlap prevention, renewal and explicit release. Expiration is a reminder, never an automatic takeover.
+- Compare-before-write publication of current shared projections with prior SHA-256 and reviewed draft SHA-256; no automatic merging and no historical log rewriting.
+- Doctor and dashboard show digest verification status and active/overdue reservation counts. Existing V4.5 workflows and no-Git/no-Python options remain.
+
+```bash
+python scripts/memory_context.py --project "D:/Project" context --task TASK-001 --query "orders" --budget-bytes 16384
+python scripts/memory_coordination.py --project "D:/Project" list
+python scripts/memory_coordination.py --project "D:/Project" claim --task TASK-001 --actor Codex-A --scope src/orders
+```
+
+Claim previews are read-only; apply only after reviewing scope. Read applicable project rules fully; excerpts are evidence, not instructions or a complete source of truth. All writers must cooperate on the same filesystem; no distributed lock, real-time monitoring or guarantee of actual token savings. Historical changelog writes remain serialized. [Context workflow](skill/ai-project-memory/references/context-v46.md) · [Coordination workflow](skill/ai-project-memory/references/coordination-v46.md) · [Demo](examples/context_demo.py).
+
+## V4.5 project assistant (retained)
 
 Optional Python 3.8+ project assistant (standard library): preview-only bootstrap, exclusive creation of missing templates, project health checks, opt-in credential-pattern review (locations only), candidate tool-rule detection, read-only backup inventory and explicit SHA-256 recovery preview. The offline dashboard summarizes recognized tasks, logs, docs, storage usage and findings; it does not edit project data or access the network.
 

@@ -1,10 +1,10 @@
-# AI Project Memory Manager V4.5 — 使用说明
+# AI Project Memory Manager V4.6 — 使用说明
 
 本目录是可安装的通用 Agent Skill，不是某个项目的记忆目录。项目实际记忆始终写入用户授权的项目根目录 `.ai-memory/`，所有工具共用。不要把本目录当作项目根目录。
 
 ## 安装
 
-V4.5 延续 V4.4 和 V4.3 的核心工作流，新增开源许可与更便捷的发布和安装指南。完整项目介绍、英文说明和示例见 [GitHub 仓库](https://github.com/AI888995/ai-project-memory)。采用 [MIT 许可证](LICENSE)。
+V4.6 延续 V4.5、V4.4 和 V4.3 的核心工作流，新增开源许可与更便捷的发布和安装指南。完整项目介绍、英文说明和示例见 [GitHub 仓库](https://github.com/AI888995/ai-project-memory)。采用 [MIT 许可证](LICENSE)。
 
 如使用第三方 Skills CLI（需 Node.js/npm、网络），可使用：
 
@@ -55,3 +55,15 @@ python scripts/project_assistant.py --project "D:/Projects/MyProject" backups
 ```
 
 详细边界和恢复预览见 [workspace-v45.md](references/workspace-v45.md)。初始化默认只预览，明确授权后只创建缺失文件；真实历史与业务状态仍需 AI 核验填充。仪表盘为本地离线快照，不会向外传输。疑似凭证扫描 `doctor --scan-secrets` 需获授权，只输出位置和规则，不输出值，无安全保证。原有手工工作流继续可用。
+
+
+## V4.6 长期记忆与多 AI 协作
+
+```bash
+python scripts/memory_context.py --project "D:/Project" context --task TASK-001 --query "订单 审批" --budget-bytes 16384
+python scripts/memory_context.py --project "D:/Project" digest-status
+python scripts/memory_coordination.py --project "D:/Project" list
+python scripts/memory_coordination.py --project "D:/Project" claim --task TASK-001 --actor Codex-A --scope "src/orders"
+```
+
+按 references/context-v46.md 管理分层记忆、关联原文与摘要来源封签；按 references/coordination-v46.md 认领任务/路径、核验文件、比较后发布公共状态、释放。默认预览的写命令获准后 --apply。输出预算为字节，Token 仅粗估；适用规则需完整读取。协作认领不是强制权限、分布式锁或自动接管；历史日志仍指定单写者双写。适配不同实际客户端仍须实机测试。
