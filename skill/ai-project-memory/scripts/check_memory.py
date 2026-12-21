@@ -34,6 +34,7 @@ def records(p):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--project',required=True,type=Path)
+    parser.add_argument('--require-docs', action='store_true', help='Fail if V4.2 docs/README.md is missing, empty or unsafe')
     args = parser.parse_args()
     root = args.project.expanduser().resolve()
     if not root.is_dir():
@@ -46,6 +47,18 @@ def main():
         p = mem / filename
         if not p.is_file() or p.is_symlink(): errors.append('Missing or symlinked core: '+filename)
         elif p.stat().st_size == 0: errors.append('Empty core: '+filename)
+    docs = root / 'docs'
+    index = docs / 'README.md'
+    doc_problem = None
+    try:
+        if docs.is_symlink() or not docs.is_dir():
+            doc_problem = 'Missing, non-directory or symlinked docs directory'
+        elif index.is_symlink() or not index.is_file() or index.stat().st_size == 0:
+            doc_problem = 'Missing, empty or symlinked docs/README.md'
+    except OSError:
+        doc_problem = 'Cannot inspect docs/README.md'
+    if doc_problem:
+        (errors if args.require_docs else warnings).append(doc_problem + '; check V4.2 documentation setup')
     monthly = mem / 'CHANGELOG'
     if not monthly.is_dir() or monthly.is_symlink(): errors.append('Missing or symlinked CHANGELOG directory')
     sources = []
@@ -85,7 +98,7 @@ def main():
     for w in warnings: print('WARN:',w)
     for e in errors: print('ERROR:',e)
     print(f'Checked {len(sources)} logs; {len(master)} main IDs; {len(archived)} archive IDs; {len(errors)} errors; {len(warnings)} warnings.')
-    print('Scope: structure and recognized log IDs only; not a business, security or historical completeness test.')
+    print('Scope: core structure, docs index presence and recognized log IDs only; not a business, documentation-content, security or historical completeness test.')
     return 1 if errors else 0
 
 if __name__=='__main__': sys.exit(main())

@@ -1,4 +1,4 @@
-# AI Project Memory Manager V4.1 — 使用说明
+# AI Project Memory Manager V4.2 — 使用说明
 
 本目录是可安装的通用 Agent Skill，不是某个项目的记忆目录。项目实际记忆始终写入用户授权的项目根目录 `.ai-memory/`，所有工具共用。不要把本目录当作项目根目录。
 
@@ -6,7 +6,7 @@
 1. 解压，保留完整 `ai-project-memory/` 文件夹（包含 SKILL.md、references、assets、scripts）。
 2. 在支持本地技能导入的产品中选择此目录或按产品要求选择 ZIP；在支持技能目录的工具中复制完整目录到其实际支持的技能位置。各工具版本差异见 references/adapters.md。
 3. 打开需要管理的实际项目，授予必要的本地读写权限。
-4. 输入：`使用 ai-project-memory 技能，初始化当前项目共享记忆。保留并安全迁移现有 CHANGELOG 到 .ai-memory/，不强制使用 Git，不修改业务功能。`
+4. 输入：`使用 ai-project-memory 技能，初始化当前项目共享记忆。先盘点已有项目，核验并继承历史、活动任务、规则及文档，安全迁移现有 CHANGELOG 到 .ai-memory/，建立 docs 正式文档索引并补全已核验模块资料，不强制使用 Git，不修改业务功能。`
 5. 新工具接手时打开同一个项目，输入：`恢复项目共享记忆，核对实际文件，继续上次未完成的任务。` 若只想了解情况，输入“仅恢复记忆，不修改业务文件”。
 
 不支持原生技能的工具：让它读取 SKILL.md、相关 references 和项目 AGENTS.md。只读工具由用户将生成的记忆更新保存回项目。Skill 按需激活，不能保证每次自动运行；初始化会按能力建立持续项目规则入口。
@@ -22,5 +22,8 @@ Python 3.8+ 标准库，无外部依赖，执行 `python scripts/check_memory.py
 
 开放规范：https://agentskills.io/specification
 
-## V4.1 存储与安全清理
+## V4.2 存储与安全清理
 初始化时建立根目录 `AI临时目录文件/` 和 `AI更新备份/`，长期记忆和日志仍放 `.ai-memory/`。详见 references/storage.md。默认只预览：`python scripts/manage_storage.py --project "实际项目路径"`；用户确认本次范围后增加 `--apply` 执行（不调用外部程序、不自动定时、不依赖 Git）。自动触发需工具支持及用户事先授权。旧 snapshots 不直接清理。
+
+## V4.2 已有项目接管与正式文档
+已有项目首次接入或旧版升级不得重建历史。依 references/initialization.md 完成盘点、核验、历史及任务继承、资料索引；在 .ai-memory/IMPORT-REPORT.md 记录实际范围、来源、冲突与待补。建立/合并根目录 docs/README.md，按实际项目启用 API、各模块功能说明、数据库脚本、架构、需求设计、部署、测试等分类。已有权威文件原位引用，实际迁移脚本不擅自移动或执行。业务修改后同步受影响文档，未同步列为待办；docs 不纳入清理。详见 references/project-docs.md。可在检查脚本加 --require-docs 检查正式文档入口。

@@ -15,3 +15,8 @@ CHANGELOG/YYYY-MM.md、sessions/、modules/ 及实际存在的长期记忆文件
 
 ## 存储位置
 根目录 `AI临时目录文件/` 与 `AI更新备份/` 为独立可清理区域，均不属于本记忆目录。策略见 `STORAGE-POLICY.json` 与 `policy/storage.md`。禁止按容量清理本目录、历史日志和唯一成果。
+
+## 正式项目文档与接入记录
+- 正式文档入口：../docs/README.md（模块说明、API、数据库、架构等；按实际索引）
+- 既有项目接入/升级：IMPORT-REPORT.md（如存在，含来源、范围、冲突与待补）
+- 正式文档、长期记忆均不属于容量清理对象；任务结束前同步受影响的 docs，详见 policy/project-docs.md。
