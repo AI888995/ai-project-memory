@@ -1,9 +1,9 @@
 ---
 name: ai-project-memory
 description: >-
-  管理跨 AI 工具、账号、模型和设备的项目共享记忆、正式项目文档与开发日志。用于已有项目接入、梳理历史资料/API/模块功能/数据库脚本、初始化或迁移 .ai-memory、恢复上下文、开始或继续项目任务、阶段性保存、交接、查询历史、检查及整理记忆、临时文件管理、备份保留与安全清理。适用于开发、设计、办公和普通文件夹项目；不要求 Git。Use when initializing, resuming, saving, handing over, auditing or organizing project memory and changelogs across agents, tools and accounts. Preserve existing project history, formal documentation, and safe backups; Git is optional.
+  管理跨 AI 工具、账号、模型和设备的项目共享记忆、正式项目文档与开发日志。用于已有项目接入、梳理历史资料/API/模块功能/数据库脚本、初始化或迁移 .ai-memory、恢复上下文、开始或继续项目任务、阶段性保存、交接、查询历史、检查及整理记忆、临时文件管理、备份保留与安全清理、项目健康检查及本地可视化。适用于开发、设计、办公和普通文件夹项目；不要求 Git。Use when initializing, resuming, saving, handing over, auditing or organizing project memory and changelogs across agents, tools and accounts. Preserve existing project history, formal documentation, and safe backups; Git is optional.
 ---
-# AI 项目共享记忆管理助手 V4.4
+# AI 项目共享记忆管理助手 V4.5
 
 ## 目标与边界
 
@@ -24,6 +24,7 @@ V4.3 工作流详见 [恢复、检查点、交接验证和检索](references/wor
 - 检查 / 整理：读 [维护、安全与冲突](references/maintenance.md)；先报告问题，再执行授权范围内的非破坏性修复；保留历史，不擅自删除。
 - 存储检查 / 清理 / 备份：读 [临时文件与备份管理](references/storage.md)。仅在两个根目录专用目录内管理可丢弃的 AI 文件；先报告清理计划，按授权执行，不触碰共享记忆和正式成果。
 - 接入新工具：读 [开放式适配](references/adapters.md)，按能力选择入口，不因工具未知而失败。
+- V4.5 快速初始化 / 健康检查 / 本地可视化 / 备份恢复预览：读 [项目管理辅助工具](references/workspace-v45.md)。有 Python 3.8+ 时可用 `project_assistant.py --project <实际项目> init` 预览；明确授权且核对计划后才 `init --apply`，只补缺失骨架。后续必须实际核验并填写旧项目资料，不能把模板完成等同于接管完成。doctor、detect、backups、restore-plan 只读；敏感信息模式需授权。dashboard 只生成本地可重建快照，默认元数据，不对外发送。没有 Python 时按 Markdown 规则执行。
 
 ## 统一数据位置
 

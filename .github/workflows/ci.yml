@@ -51,3 +51,5 @@ jobs:
         run: python tools/package_release.py --check
       - name: Run no-Git handoff example
         run: python examples/handoff_demo.py
+      - name: Run V4.5 dashboard fixture
+        run: python examples/dashboard_demo.py

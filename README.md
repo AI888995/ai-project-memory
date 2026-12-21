@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/Version-4.4-brightgreen.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/Version-4.5-brightgreen.svg)](CHANGELOG.md)
 
 **AI 项目共享记忆管理助手**
 
@@ -10,13 +10,38 @@
 
 > **让记忆跟着项目走，而不是跟着某个 AI 工具或账号走。**
 >
-> 当前版本：**V4.4** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
+> 当前版本：**V4.5** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
 
-[下载 V4.4 完整安装包](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.4.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
+[下载 V4.5 完整安装包](https://github.com/AI888995/ai-project-memory/releases/download/v4.5/ai-project-memory-v4.5.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
 
 ---
 
-## V4.4 新增：公开发布与使用体验
+## V4.5 新增：项目记忆控制台与一键辅助
+
+保留 V4.4 的全部工作流，新增可选 Python 3.8+ 标准库工具，核心 Skill 无 Python、无 Git 时仍可使用。
+
+| 功能 | 实际作用 |
+| --- | --- |
+| 一键初始化 / 增量升级 | 默认预览；授权 --apply 后只创建缺失骨架，不覆盖旧日志、规则、任务、docs 或业务文件 |
+| 项目健康检查 | 检查核心文件、日志一致性、存储策略、结构化任务及正式资料统计 |
+| 私密信息审查 | 授权后启用有限启发式凭证扫描；只输出路径、行号、规则，不输出值 |
+| 可视化管理面板 | 生成离线 HTML 快照：任务筛选、健康提示、日志、资料统计、空间占用、备份、工具入口 |
+| 工具候选识别 | 识别项目内常见规则入口，不安装、不改配置，不把候选标成实机通过 |
+| 备份恢复预览 | 核验单元清单及显式源/目标 SHA-256；不执行实际恢复，不自动删除 |
+
+[下载打开演示面板（虚构项目）](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/examples/dashboard-preview.html) · [运行演示](examples/dashboard_demo.py) · [完整命令与执行边界](skill/ai-project-memory/references/workspace-v45.md)
+
+在解压后的 Skill 安装目录运行：
+```bash
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init --apply
+python scripts/project_assistant.py --project "D:/Projects/MyProject" doctor
+python scripts/project_assistant.py --project "D:/Projects/MyProject" dashboard
+```
+
+首次初始化只用于安全创建缺失骨架。旧项目历史与文档仍须由 AI 阅读核验、按原规范迁移和填充；无自动覆盖或伪造历史。面板输出位于根目录 `AI临时目录文件/preview/` 下的独立受管单元；默认仅显示元数据，标题模式需明确选择，项目快照不要外传。它不是联网服务或实时监控。请以真实客户端验证及业务验收为准。
+
+## V4.4 公开发布与使用体验（保留）
 
 - MIT 开源许可证、英文首页、双语快速开始和公开贡献指南，方便更多用户阅读、安装与参与。
 - ZIP 手动安装保留；新增第三方 Skills CLI 的精确技能目录入口。
@@ -28,7 +53,7 @@
 本演示使用模拟执行者 A/B 在独立临时项目中真实运行脚本，并非两个真实 AI 客户端的实机录屏。
 [亲自运行演示](examples/README.md) · [实际输出](examples/demo-output.txt) · [工具兼容性与实测清单](docs/COMPATIBILITY.md)
 
-## V4.3 核心工作流（V4.4 延续）
+## V4.3 核心工作流（V4.5 延续）
 
 参考跨工具长期记忆、自动触发与规格变更管理项目的公开思路（[ai-memory](https://github.com/akitaonrails/ai-memory)、[AgentMemory](https://github.com/rohitg00/agentmemory)、[OpenSpec](https://github.com/Fission-AI/OpenSpec)）。实现保持本项目独立的 Markdown 规则、可选标准库脚本和无 Git 工作模式。
 
@@ -105,11 +130,11 @@ flowchart TD
 
 ### 1. 获取完整 Skill
 
-- **[下载 ai-project-memory-v4.4.zip](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.4.zip)**
+- **[下载 ai-project-memory-v4.5.zip](https://github.com/AI888995/ai-project-memory/releases/download/v4.5/ai-project-memory-v4.5.zip)**
 - [查看 SKILL.md](skill/ai-project-memory/SKILL.md)
 - [查看安装包内使用说明](skill/ai-project-memory/README.md)
 
-安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.4.zip) 下载原始文件。
+安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.5.zip) 下载原始文件。
 
 解压后保留完整的 `ai-project-memory/` 文件夹，不要只提取 `SKILL.md`：
 
@@ -165,7 +190,7 @@ npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-
 
 ### 已有项目首次接入 / 从旧版升级（重要）
 
-本 Skill 不仅适合新项目。已有项目可能已维护多年，包含历史修改日志、各工具项目规则、需求、架构、API、模块说明、数据库脚本、测试和部署文件，不能以空模板覆盖这些资产。V4.4 延续以下接管顺序：
+本 Skill 不仅适合新项目。已有项目可能已维护多年，包含历史修改日志、各工具项目规则、需求、架构、API、模块说明、数据库脚本、测试和部署文件，不能以空模板覆盖这些资产。V4.5 延续以下接管顺序：
 
 | 阶段 | 实际处理 |
 | --- | --- |
@@ -181,7 +206,7 @@ npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-
 已有 V4.1 或早期版本的项目，更新完整 Skill 包后使用下面的提示词即可。已有项目记忆、历史日志、任务和备份策略均保留：
 
 ```text
-使用 ai-project-memory V4.4 接管或升级当前已有项目。
+使用 ai-project-memory V4.5 接管或升级当前已有项目。
 
 先盘点项目现有代码/成果、需求文档、各模块功能说明、API、
 数据库脚本、CHANGELOG、项目规则、旧 AI 记忆及未完成任务。
@@ -444,7 +469,7 @@ npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-
 
 同一个任务对同一个文件原则上只保留首次修改前的基线，除非后续重要阶段另有恢复价值。不默认复制整个项目，不重复备份内容相同的文件，也不把依赖库、构建产物、缓存和凭证整体打包进备份。
 
-### 7.3 V4.4 默认存储策略（继承旧版）
+### 7.3 V4.5 默认存储策略（继承旧版）
 
 | 管理项 | 默认建议 |
 | --- | --- |
@@ -616,9 +641,9 @@ python scripts/memory_workflow.py --project "D:/Project" review
 
 ## 十四、版本与反馈
 
-当前版本 **V4.4** 完善开放发布、双语说明、标准化安装发现、示例、贡献流程与可验证打包。继承 V4.3 检查点、交接验证、文档映射检查、历史检索与摘要整理，V4.2 已有项目接管、docs 正式文档及 V4.1 存储治理。
+当前版本 **V4.5** 增加项目管理工具、离线仪表盘、只读检查及安全恢复预览，延续 V4.4 的双语发布与可验证打包。继承 V4.3 检查点、交接验证、文档映射检查、历史检索与摘要整理，V4.2 已有项目接管、docs 正式文档及 V4.1 存储治理。
 
-旧版安装包：[V4.3](releases/ai-project-memory-v4.3.zip) · [V4.2](releases/ai-project-memory-v4.2.zip) · [V4.1](releases/ai-project-memory-v4.1.zip)。
+旧版安装包：[V4.4](releases/ai-project-memory-v4.4.zip) · [V4.3](releases/ai-project-memory-v4.3.zip) · [V4.2](releases/ai-project-memory-v4.2.zip) · [V4.1](releases/ai-project-memory-v4.1.zip)。
 
 [GitHub Releases](https://github.com/AI888995/ai-project-memory/releases) · [参与贡献](CONTRIBUTING.md) · [项目发布与推广指引](docs/PUBLISHING.md) · [MIT 许可证](LICENSE)
 

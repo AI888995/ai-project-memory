@@ -16,7 +16,7 @@ gh repo edit AI888995/ai-project-memory --description "Cross-agent project memor
 
 ## Release
 
-V4.4 安装包：[ZIP](../releases/ai-project-memory-v4.4.zip)。Release 页面：[Releases](https://github.com/AI888995/ai-project-memory/releases)。仓库提供发布工作流；如自动发布未运行，请在 Actions 手动运行 Publish V4.4，或由所有者在 Releases 创建 v4.4 tag 并上传已校验 ZIP。不得覆盖旧包或移动已有 tag。
+V4.5 安装包：[ZIP](../releases/ai-project-memory-v4.5.zip)。Release 页面：[Releases](https://github.com/AI888995/ai-project-memory/releases)。仓库提供发布工作流；如自动发布未运行，请在 Actions 手动运行 Publish V4.5，或由所有者在 Releases 创建 v4.5 tag 并上传已校验 ZIP。不得覆盖旧包或移动已有 tag。
 
 ## 搜索与技能目录
 

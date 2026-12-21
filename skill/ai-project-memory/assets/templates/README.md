@@ -26,3 +26,5 @@ CHANGELOG/YYYY-MM.md、sessions/、modules/ 及实际存在的长期记忆文件
 - MEMORY-DIGEST.md（按需）：有来源的事实、决策、待办及历史索引。
 - checkpoints/ 和 receipts/（按需）：真实阶段记录与跟踪文件核验回执；不是自动清理目标。
 - 未安装 Python 或未接入 Hooks 的工具继续通过 Markdown 履行相同生命周期。
+
+- V4.5 可选项目辅助工具见 `.ai-memory/policy/workspace-v45.md`：初始化先预览并只补缺失，项目健康检查、工具候选识别、备份恢复预览默认只读；仪表盘生成于根临时目录，默认不嵌入项目正文。已有规则核对后增量合并，禁止把模板初始化当成真实历史继承或业务验收。

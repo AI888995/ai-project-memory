@@ -1,10 +1,10 @@
-# AI Project Memory Manager V4.4 — 使用说明
+# AI Project Memory Manager V4.5 — 使用说明
 
 本目录是可安装的通用 Agent Skill，不是某个项目的记忆目录。项目实际记忆始终写入用户授权的项目根目录 `.ai-memory/`，所有工具共用。不要把本目录当作项目根目录。
 
 ## 安装
 
-V4.4 延续 V4.3 的核心工作流，新增开源许可与更便捷的发布和安装指南。完整项目介绍、英文说明和示例见 [GitHub 仓库](https://github.com/AI888995/ai-project-memory)。采用 [MIT 许可证](LICENSE)。
+V4.5 延续 V4.4 和 V4.3 的核心工作流，新增开源许可与更便捷的发布和安装指南。完整项目介绍、英文说明和示例见 [GitHub 仓库](https://github.com/AI888995/ai-project-memory)。采用 [MIT 许可证](LICENSE)。
 
 如使用第三方 Skills CLI（需 Node.js/npm、网络），可使用：
 
@@ -40,3 +40,18 @@ Python 3.8+ 标准库，无外部依赖，执行 `python scripts/check_memory.py
 
 ## V4.3 恢复、保存及交接验证
 详见 references/workflow-v43.md。可选 scripts/memory_workflow.py（Python 3.8+ 标准库），提供 resume、checkpoint、verify、accept、docs-check、search、review 和 hook-context；使用 --project 明确真实项目根路径。阶段记录不覆盖旧 Markdown，不采集聊天原文。assets/hooks/session-context.example.json 是需授权、替换路径及实测的 Codex/Claude Code Hook 合并样例；无 Hook 时按项目规则执行，其他工具走相同路径。
+
+## V4.5 本地项目管理辅助
+
+安装目录中运行（Python 3.8+ 可选）：
+
+```bash
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init --apply
+python scripts/project_assistant.py --project "D:/Projects/MyProject" doctor
+python scripts/project_assistant.py --project "D:/Projects/MyProject" dashboard
+python scripts/project_assistant.py --project "D:/Projects/MyProject" detect
+python scripts/project_assistant.py --project "D:/Projects/MyProject" backups
+```
+
+详细边界和恢复预览见 [workspace-v45.md](references/workspace-v45.md)。初始化默认只预览，明确授权后只创建缺失文件；真实历史与业务状态仍需 AI 核验填充。仪表盘为本地离线快照，不会向外传输。疑似凭证扫描 `doctor --scan-secrets` 需获授权，只输出位置和规则，不输出值，无安全保证。原有手工工作流继续可用。

@@ -6,9 +6,9 @@
 
 An open, local-file Agent Skill for persistent context, project changelogs, documentation, task handoffs and safe backup management. Use it across AI agents, models, accounts and devices when they have access to the same project.
 
-**V4.4** · [MIT License](LICENSE) · Git optional · Python optional
+**V4.5** · [MIT License](LICENSE) · Git optional · Python optional
 
-[Download V4.4 ZIP](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.4.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
+[Download V4.5 ZIP](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.5.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
 
 ## Why?
 
@@ -20,6 +20,21 @@ When your AI assistant runs out of credits, you switch accounts, start a new con
 - **No mandatory Git:** full manual Markdown workflow, optional Python helpers.
 - **Safer storage:** temporary files and backups have separate root directories; preview cleanup and protect memory, docs, active work and recovery points.
 - **Optional verification:** checkpoint file hashes, detect modifications, record latest-handoff receipts, search recorded history and flag mapped documentation changes.
+
+## New in V4.5
+
+Optional Python 3.8+ project assistant (standard library): preview-only bootstrap, exclusive creation of missing templates, project health checks, opt-in credential-pattern review (locations only), candidate tool-rule detection, read-only backup inventory and explicit SHA-256 recovery preview. The offline dashboard summarizes recognized tasks, logs, docs, storage usage and findings; it does not edit project data or access the network.
+
+```bash
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init --apply
+python scripts/project_assistant.py --project "D:/Projects/MyProject" doctor
+python scripts/project_assistant.py --project "D:/Projects/MyProject" dashboard
+```
+
+Run these from the extracted Skill directory. Review the plan, authorize creation and ensure a single writer before applying; existing files are never overwritten. Bootstrap is not a full migration: agents must review original docs, rules and history, fill actual project state and merge new rules. Reports may be incomplete; the optional secret-pattern check is not a security audit. Dashboard is metadata-only by default and generated inside the root AI temporary folder; avoid sharing private project snapshots. Restore-plan is preview-only.
+
+[Download the synthetic dashboard HTML](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/examples/dashboard-preview.html) · [V4.5 commands and boundaries](skill/ai-project-memory/references/workspace-v45.md)
 
 ## See it work
 

@@ -2,7 +2,7 @@
 
 ## 1. Install / 安装
 
-[Download V4.4 ZIP](../releases/ai-project-memory-v4.4.zip) and extract the complete `ai-project-memory/` directory. Import/copy the folder using your AI tool's supported installation method. If native Skill loading is unavailable, ask the tool to read SKILL.md and its referenced files.
+[Download V4.5 ZIP](../releases/ai-project-memory-v4.5.zip) and extract the complete `ai-project-memory/` directory. Import/copy the folder using your AI tool's supported installation method. If native Skill loading is unavailable, ask the tool to read SKILL.md and its referenced files.
 
 支持第三方 Skills CLI 的环境可先列出指定目录中的技能（需 Node.js、npm 与网络）：
 
@@ -33,7 +33,7 @@ Save at task start and meaningful milestones, especially before switching tools.
 
 ## 4. Upgrade / 升级
 
-Replace the installed Skill with the V4.4 folder using the tool's own supported method; keep a copy of the previous Skill if needed. Preserve all project .ai-memory, docs and history. Ask the AI to perform an incremental review. Do not overwrite existing project files with blank templates.
+Replace the installed Skill with the V4.5 folder using the tool's own supported method; keep a copy of the previous Skill if needed. Preserve all project .ai-memory, docs and history. Ask the AI to perform an incremental review. Do not overwrite existing project files with blank templates.
 
 CLI users can consult `npx skills check` / `npx skills update` in the official CLI docs; review the target and version before updating.
 
@@ -44,3 +44,16 @@ python examples/handoff_demo.py
 ```
 
 See [demo](../examples/README.md), [compatibility](COMPATIBILITY.md) and the [full Chinese guide](../README.md).
+
+## 6. Optional V4.5 helper / 可选项目管理工具
+
+In the installed Skill folder run:
+
+```bash
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init
+python scripts/project_assistant.py --project "D:/Projects/MyProject" init --apply
+python scripts/project_assistant.py --project "D:/Projects/MyProject" doctor
+python scripts/project_assistant.py --project "D:/Projects/MyProject" dashboard
+```
+
+Review first; apply only after authorization. The initializer creates missing templates only, and never migrates history or overwrites project files. Agents must verify old docs/history and merge relevant rules. Open the dashboard's returned relative path locally; it is a disposable offline snapshot, not a live service. See [V4.5 commands](../skill/ai-project-memory/references/workspace-v45.md).
