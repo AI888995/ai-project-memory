@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="base" x2="1" y2="1">
+      <stop stop-color="#142345"/>
+      <stop offset=".48" stop-color="#253c78"/>
+      <stop offset="1" stop-color="#122b50"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#586ef0" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#4354bd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1=".08" y1=".9" x2=".9" y2=".08">
+      <stop stop-color="#246eaa" stop-opacity=".1"/>
+      <stop offset=".25" stop-color="#358dc6" stop-opacity=".85"/>
+      <stop offset=".48" stop-color="#5469e8" stop-opacity=".48"/>
+      <stop offset=".72" stop-color="#8362dd" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#435ac4" stop-opacity=".15"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".28" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".64" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0b325b"/>
+      <stop offset=".48" stop-color="#246ba9" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#6253be" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1000v650H0z"/>
+  <ellipse cx="245" cy="120" rx="470" ry="300" fill="url(#glow)"/>
+  <path fill="url(#ribbon)" d="M-110 492C108 487 167 231 372 258S612 440 783 264C875 170 958 104 1102 108L1113 267C930 251 907 356 788 421C608 519 526 336 375 343S101 596-110 600Z"/>
+  <path d="M-110 492C108 487 167 231 372 258S612 440 783 264C875 170 958 104 1102 108" fill="none" stroke="url(#edge)" stroke-width="4"/>
+  <path d="M-110 513C108 508 174 254 373 280S612 459 786 283C878 189 958 124 1102 128" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M-110 535C108 530 181 279 374 302S613 479 789 305C881 210 960 144 1104 149" fill="none" stroke="url(#edge)" stroke-width="1"/>
+  <path fill="url(#lower)" d="M-80 580C139 528 244 648 470 549S806 383 1102 417V690H-80Z"/>
+  <path d="M-80 580C139 528 244 648 470 549S806 383 1102 417" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M-80 596C139 544 244 666 470 567S806 401 1102 435" fill="none" stroke="url(#edge)" stroke-width="1"/>
+</svg>

@@ -6,6 +6,7 @@ on:
       - "website/**"
       - "README.md"
       - "tools/build_website.py"
+      - "tools/check_website_glass.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -29,6 +30,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify generated prompts
         run: python3 tools/build_website.py --check
+      - name: Check liquid glass
+        run: python3 tools/check_website_glass.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -36,3 +39,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

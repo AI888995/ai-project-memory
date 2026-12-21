@@ -8,8 +8,10 @@
   <title>AI Project Memory · 项目共享记忆</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="liquid-glass.css">
   <script defer src="prompts.js"></script>
   <script defer src="app.js"></script>
+  <script type="module" src="liquid-glass.js"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -64,6 +66,9 @@
         <div class="diagram" role="img" aria-label="项目中的 .ai-memory 共享记忆连接 Codex、Claude Code 和 Cursor">
           <svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
+              <linearGradient id="glass-card-sheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0"/><stop offset="1"/>
+              </linearGradient>
               <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
                 <path d="M24 0H0v24" fill="none" stroke="#c5d5fa" stroke-width="1"/>
               </pattern>
@@ -180,6 +185,16 @@
         <a href="#top">返回顶部 ↑</a>
       </div>
     </div>
+    <div class="shell">
+      <details class="glass-settings">
+        <summary>玻璃透明度设置</summary>
+        <div class="glass-settings-fields">
+          <label for="glass-light">浅色模式 <input id="glass-light" type="range" min="0" max="1.5" step="0.1" value="1"><output id="glass-light-value" for="glass-light">1.0×</output></label>
+          <label for="glass-dark">深色模式 <input id="glass-dark" type="range" min="0" max="1.5" step="0.1" value="1"><output id="glass-dark-value" for="glass-dark">1.0×</output></label>
+        </div>
+      </details>
+    </div>
   </footer>
 </body>
 </html>
+

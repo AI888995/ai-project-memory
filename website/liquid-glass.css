@@ -1,0 +1,204 @@
+/* Liquid glass material. Original layout, type and corner sizes stay in styles.css.
+   Rim lens and adaptation helpers are from Glasswork, MIT, Kubai087.
+   Source and surface inventory are documented in GLASSWORK.md. */
+
+@property --glass-light-scale { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --glass-dark-scale { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --glass-strength { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --glass-density { syntax: "<number>"; inherits: true; initial-value: .5; }
+@property --glass-keep { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --glass-floor { syntax: "<number>"; inherits: true; initial-value: .28; }
+@property --glass-tint { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --glass-ink { syntax: "<color>"; inherits: true; initial-value: rgb(0 0 0 / .86); }
+
+:root {
+  color-scheme: light dark;
+  --glass-light-scale: 1;
+  --glass-dark-scale: 1;
+  --on-blue: #fff;
+}
+.diagram {
+  --glass-tint: #fff;
+  --glass-ink: rgb(0 0 0 / .86);
+  --glass-ink-solid: #000;
+  --glass-icon-opacity: .86;
+  --glass-blend: multiply;
+  --glass-thin: .06;
+  --glass-dense: .22;
+  --glass-saturation: 1.8;
+  --glass-brightness: 1.06;
+  --glass-strength: var(--glass-light-scale);
+  --glass-solid: #e8f1ff;
+  --glass-edge: 1;
+  --diagram-line: #3154bd;
+  --diagram-card-top: rgb(255 255 255 / .88);
+  --diagram-card-bottom: rgb(220 234 255 / .67);
+  --diagram-card-rim: rgb(255 255 255 / .96);
+  --diagram-grid: .19;
+  position: relative;
+  background: #b5c9ff;
+}
+.diagram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("glass-scene-light.svg");
+  background-size: 180% 180%;
+  background-position: 12% 22%;
+  background-repeat: no-repeat;
+  animation: glass-drift 26s ease-in-out infinite;
+}
+@keyframes glass-drift {
+  0%, 100% { background-position: 12% 22%; }
+  50% { background-position: 88% 78%; }
+}
+
+/* Dark ink on clear glass and light ink on dark glass share one token set. */
+.diagram[data-ink="light"] {
+  --glass-tint: rgb(16 18 22);
+  --glass-ink: rgb(255 255 255 / .94);
+  --glass-ink-solid: #fff;
+  --glass-icon-opacity: .94;
+  --glass-blend: plus-lighter;
+  --glass-thin: .16;
+  --glass-dense: .38;
+  --glass-saturation: 1.6;
+  --glass-brightness: .8;
+  --glass-strength: var(--glass-dark-scale);
+  --glass-solid: #20232b;
+  --glass-edge: .35;
+  --diagram-line: #adc4ff;
+  --diagram-card-top: rgb(75 96 153 / .85);
+  --diagram-card-bottom: rgb(31 48 86 / .78);
+  --diagram-card-rim: rgb(208 224 255 / .65);
+}
+@media (prefers-color-scheme: dark) {
+  .diagram { background: #1c2f5b; }
+  .diagram::before { background-image: url("glass-scene-dark.svg"); }
+  :root {
+    --ink: #e6eeff;
+    --muted: #b7c5dd;
+    --blue: #9bb5ff;
+    --blue-hover: #b6c8ff;
+    --line: #344766;
+    --pale: #1c2c49;
+    --white: #101a2b;
+    --terminal: #142239;
+    --on-blue: #14213d;
+  }
+  .site-footer { background: #142139; }
+  .section { border-top-color: #344766; }
+  .diagram { border-color: #50699b; }
+  .install-workspace { border-color: #344766; }
+  .other-picker select { background: #17263d; border-color: #506485; }
+  .step-number { background: #243b65; color: #c4d4ff; }
+  .guide-steps li { border-top-color: #395380; }
+  :focus-visible { outline-color: #a9bfff; }
+}
+.github-link, .button-primary, .copy-button { color: var(--on-blue); }
+
+/* The existing SVG is the glass pane. Its parent paints the scene behind it. */
+.diagram > svg {
+  position: relative;
+  z-index: 1;
+  border-radius: inherit;
+  --glass-alpha: min(.95, max(var(--glass-floor), calc((var(--glass-thin) + (var(--glass-dense) - var(--glass-thin)) * var(--glass-density)) * var(--glass-strength))));
+  --glass-filter: blur(2px) saturate(var(--glass-saturation)) brightness(calc(1 + (var(--glass-brightness) - 1) * min(1, var(--glass-strength)))) saturate(var(--glass-keep));
+  color: var(--glass-ink);
+  background:
+    radial-gradient(ellipse at 0 0, rgb(255 255 255 / calc(.30 * var(--glass-edge))) 0%, transparent 55%),
+    color-mix(in srgb, var(--glass-tint) calc(var(--glass-alpha) * 100%), transparent);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter) var(--glass-lens,);
+  box-shadow:
+    inset 1.5px 1.5px 1px -1px rgb(255 255 255 / calc(.95 * var(--glass-edge))),
+    inset -1.5px -1.5px 1px -1px rgb(255 255 255 / calc(.55 * var(--glass-edge))),
+    inset 0 0 0 .5px rgb(255 255 255 / calc(.30 * var(--glass-edge))),
+    0 0 0 .5px rgb(0 0 0 / .06),
+    0 6px 24px rgb(0 0 0 / .08),
+    inset 0 7px 10px -8px rgb(255 255 255 / calc(.58 * var(--glass-edge))),
+    inset 5px 0 10px -8px rgb(255 255 255 / calc(.25 * var(--glass-edge))),
+    inset 0 -7px 10px -8px rgb(0 0 0 / .08);
+  transition: --glass-tint .55s ease, --glass-ink .55s ease, --glass-density .55s ease,
+    --glass-keep .55s ease, --glass-floor .55s ease, --glass-strength .55s ease;
+}
+.diagram:hover > svg { --glass-density: min(1, calc(var(--sample-density, .5) + .14)); }
+.diagram > svg > rect:first-of-type { fill: transparent; }
+.diagram > svg > rect:nth-of-type(2) { opacity: var(--diagram-grid); }
+.diagram > svg g[stroke] { stroke: var(--diagram-line); }
+.diagram > svg marker path { stroke: var(--diagram-line); }
+.diagram > svg g[stroke] > path:nth-of-type(-n+3) {
+  stroke-dasharray: 18 5;
+  animation: glass-flow 3.5s linear infinite;
+}
+@keyframes glass-flow { to { stroke-dashoffset: -46; } }
+.diagram > svg g[stroke] > rect,
+.diagram > svg g[stroke] > path:nth-of-type(4) {
+  fill: url(#glass-card-sheen);
+  stroke: var(--diagram-card-rim);
+  filter: drop-shadow(0 3px 3px rgb(24 49 103 / .16));
+}
+.diagram > svg g[stroke] > path:nth-of-type(n+5) {
+  stroke: var(--glass-ink-solid);
+  opacity: var(--glass-icon-opacity);
+}
+.diagram > svg g[font-family] text {
+  fill: var(--glass-ink);
+  mix-blend-mode: var(--glass-blend);
+}
+.diagram > svg g[stroke] > circle { fill: var(--glass-solid); }
+
+/* The requested controls live in the existing footer and remain solid. */
+.glass-settings { color: var(--muted); font-size: 14px; }
+.glass-settings summary { cursor: pointer; font-weight: 600; }
+.glass-settings[open] { width: 100%; padding-bottom: 10px; }
+.glass-settings-fields { display: flex; flex-wrap: wrap; gap: 12px 26px; padding-top: 12px; }
+.glass-settings label { display: inline-flex; align-items: center; gap: 9px; }
+.glass-settings input { accent-color: var(--blue); width: 112px; }
+.glass-settings output { min-width: 3.4em; font-variant-numeric: tabular-nums; }
+
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .diagram > svg { background: var(--glass-solid); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diagram::before, .diagram > svg g[stroke] > path:nth-of-type(-n+3) { animation: none; }
+  .diagram > svg g[stroke] > path:nth-of-type(-n+3) { stroke-dasharray: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .diagram > svg { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .diagram::before { display: none; }
+  .diagram > svg { background: Canvas; color: CanvasText; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .diagram > svg g[stroke] { stroke: CanvasText; }
+  .diagram > svg g[font-family] text { fill: CanvasText; mix-blend-mode: normal; }
+  .diagram > svg g[stroke] > rect, .diagram > svg g[stroke] > path:nth-of-type(4) { fill: Canvas; stroke: CanvasText; filter: none; }
+}
+
+#glass-card-sheen stop:first-child { stop-color: var(--diagram-card-top); }
+#glass-card-sheen stop:last-child { stop-color: var(--diagram-card-bottom); }
+@media (hover: none) {
+  .diagram:hover > svg { --glass-density: var(--sample-density, .5); }
+}
+@media (prefers-color-scheme: dark) {
+  .diagram:not([data-ink]) {
+    --glass-tint: rgb(16 18 22);
+    --glass-ink: rgb(255 255 255 / .94);
+    --glass-ink-solid: #fff;
+    --glass-icon-opacity: .94;
+    --glass-blend: plus-lighter;
+    --glass-thin: .16;
+    --glass-dense: .38;
+    --glass-saturation: 1.6;
+    --glass-brightness: .8;
+    --glass-strength: var(--glass-dark-scale);
+    --glass-solid: #20232b;
+    --glass-edge: .35;
+    --diagram-line: #adc4ff;
+    --diagram-card-top: rgb(75 96 153 / .85);
+    --diagram-card-bottom: rgb(31 48 86 / .78);
+    --diagram-card-rim: rgb(208 224 255 / .65);
+  }
+}
+
