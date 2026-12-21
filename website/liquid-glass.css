@@ -31,9 +31,10 @@
   --glass-solid: #e8f1ff;
   --glass-edge: 1;
   --diagram-line: #3154bd;
-  --diagram-card-top: rgb(255 255 255 / .88);
-  --diagram-card-bottom: rgb(220 234 255 / .67);
+  --diagram-card-top: rgb(255 255 255 / .57);
+  --diagram-card-bottom: rgb(209 228 255 / .26);
   --diagram-card-rim: rgb(255 255 255 / .96);
+  --diagram-card-edge: rgb(101 143 220 / .68);
   --diagram-grid: .19;
   position: relative;
   background: #b5c9ff;
@@ -69,9 +70,10 @@
   --glass-solid: #20232b;
   --glass-edge: .35;
   --diagram-line: #adc4ff;
-  --diagram-card-top: rgb(75 96 153 / .85);
-  --diagram-card-bottom: rgb(31 48 86 / .78);
-  --diagram-card-rim: rgb(208 224 255 / .65);
+  --diagram-card-top: rgb(111 138 203 / .5);
+  --diagram-card-bottom: rgb(33 52 97 / .36);
+  --diagram-card-rim: rgb(208 224 255 / .78);
+  --diagram-card-edge: rgb(82 113 189 / .7);
 }
 @media (prefers-color-scheme: dark) {
   .diagram { background: #1c2f5b; }
@@ -136,7 +138,7 @@
 .diagram > svg g[stroke] > rect,
 .diagram > svg g[stroke] > path:nth-of-type(4) {
   fill: url(#glass-card-sheen);
-  stroke: var(--diagram-card-rim);
+  stroke: url(#glass-card-edge);
   filter: drop-shadow(0 3px 3px rgb(24 49 103 / .16));
 }
 .diagram > svg g[stroke] > path:nth-of-type(n+5) {
@@ -176,8 +178,13 @@
   .diagram > svg g[stroke] > rect, .diagram > svg g[stroke] > path:nth-of-type(4) { fill: Canvas; stroke: CanvasText; filter: none; }
 }
 
-#glass-card-sheen stop:first-child { stop-color: var(--diagram-card-top); }
-#glass-card-sheen stop:last-child { stop-color: var(--diagram-card-bottom); }
+#glass-card-sheen stop:nth-child(1) { stop-color: var(--diagram-card-top); }
+#glass-card-sheen stop:nth-child(2) { stop-color: var(--diagram-card-top); stop-opacity: .36; }
+#glass-card-sheen stop:nth-child(3) { stop-color: var(--diagram-card-bottom); stop-opacity: .7; }
+#glass-card-sheen stop:nth-child(4) { stop-color: var(--diagram-card-bottom); }
+#glass-card-edge stop:nth-child(1) { stop-color: var(--diagram-card-rim); }
+#glass-card-edge stop:nth-child(2) { stop-color: var(--diagram-card-rim); stop-opacity: .58; }
+#glass-card-edge stop:nth-child(3) { stop-color: var(--diagram-card-edge); }
 @media (hover: none) {
   .diagram:hover > svg { --glass-density: var(--sample-density, .5); }
 }
@@ -196,9 +203,10 @@
     --glass-solid: #20232b;
     --glass-edge: .35;
     --diagram-line: #adc4ff;
-    --diagram-card-top: rgb(75 96 153 / .85);
-    --diagram-card-bottom: rgb(31 48 86 / .78);
-    --diagram-card-rim: rgb(208 224 255 / .65);
+    --diagram-card-top: rgb(111 138 203 / .5);
+    --diagram-card-bottom: rgb(33 52 97 / .36);
+    --diagram-card-rim: rgb(208 224 255 / .78);
+  --diagram-card-edge: rgb(82 113 189 / .7);
   }
 }
 

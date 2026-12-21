@@ -32,15 +32,20 @@ class Page(HTMLParser):
 
 def main():
     page = Page()
-    page.feed((SITE / "index.html").read_text(encoding="utf-8"))
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    page.feed(html)
+    svg = re.search(r'<svg viewBox="0 0 680 410".*?</svg>', html, re.S)
+    assert svg, "Missing hero SVG"
+    ET.fromstring(svg.group())
     assert len(page.ids) == len(set(page.ids)), "Duplicate HTML or SVG id"
     for asset in page.assets:
         assert (SITE / asset).is_file(), "Missing asset: " + asset
     for kind in ("light", "dark"):
         assert page.ranges["glass-" + kind] == ("0", "1.5", "1")
         ET.parse(SITE / ("glass-scene-" + kind + ".svg"))
-    assert "glass-card-sheen" in page.ids
+    assert "glass-card-sheen" in page.ids and "glass-card-edge" in page.ids
     css = (SITE / "liquid-glass.css").read_text(encoding="utf-8")
+    assert chr(92) + "n" not in css, "Unexpected escaped newline in CSS"
     for token in ("prefers-color-scheme: dark", "prefers-reduced-motion: reduce",
                   "prefers-reduced-transparency: reduce", "forced-colors: active",
                   "backdrop-filter:", "--glass-lens", "@property --glass-"):
@@ -52,7 +57,8 @@ def main():
         assert "glass-scene-" + kind + ".svg" in script
     assert "MIT License" in (SITE / "vendor/GLASSWORK-LICENSE.txt").read_text(encoding="utf-8")
     for script_path in ("liquid-glass.js", "vendor/glasswork-lens.js", "vendor/glasswork-adapt.js"):
-        subprocess.run(["node", "--check", str(SITE / script_path)], check=True)
+        subprocess.run(["node", "--input-type=module", "--check"],
+                       input=(SITE / script_path).read_bytes(), check=True)
     source = (SITE / "vendor/glasswork-adapt.js").read_bytes()
     module = "data:text/javascript;base64," + base64.b64encode(source).decode("ascii")
     checks = r"""
