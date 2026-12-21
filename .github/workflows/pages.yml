@@ -6,7 +6,7 @@ on:
       - "website/**"
       - "README.md"
       - "tools/build_website.py"
-      - "tools/check_website_glass.py"
+      - "tools/check_website.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,10 +28,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Verify generated prompts
         run: python3 tools/build_website.py --check
-      - name: Check liquid glass
-        run: python3 tools/check_website_glass.py
+      - name: Check website resources
+        run: python3 tools/check_website.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
