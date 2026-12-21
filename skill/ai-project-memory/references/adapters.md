@@ -21,3 +21,6 @@
 
 ## 验证接入
 用非敏感测试项目分别启动两个工具：读取同一项目索引；工具 A 在授权下创建一条测试任务、阶段记录与日志；工具 B 读取并复述任务 ID、已完成和下一步；由 B 更新并让 A 核对；检查双写一致。验证无 Git 项目、旧日志迁移、重复初始化、任务中断、只读、冲突处理。记录实测版本、入口、权限和结果；不能执行的测试标记未验证。
+
+## V4.3 可选生命周期提示
+在用户授权的项目范围内，采用 assets/hooks/session-context.example.json 作为合并示例（不要直接复制占位符）。Claude Code 的项目级设置通常为 .claude/settings.json；Codex 受信项目 Hook 文件为 .codex/hooks.json。官方文档：https://code.claude.com/docs/en/hooks 和 https://developers.openai.com/codex/hooks 。根据当前工具版本检查项目级支持、已有配置、信任与执行权限；替换 python 命令和绝对文件/项目路径（使用适合本机 shell 的引号），检查 JSON 及脚本，再合并 SessionStart；可另行启用 UserPromptSubmit 提示。进程从子目录启动时仍使用明确绝对路径，不调用 Git 查根。支持 Hooks 的工具实际可自动提示恢复及保存；未配置/不支持 Hooks 时使用 AGENTS.md 及 Skill 自身。hook-context 仅检验事件类型和 cwd 范围并注入固定提示，拒绝或忽略异常输入、不读对话历史、不自动触发写入或清理。脚本测试通过不等于客户端集成通过；安装后需要用两工具实测，按 workflow-v43.md 保存进度、生成交接、核对指纹并确认回执。

@@ -20,3 +20,9 @@ CHANGELOG/YYYY-MM.md、sessions/、modules/ 及实际存在的长期记忆文件
 - 正式文档入口：../docs/README.md（模块说明、API、数据库、架构等；按实际索引）
 - 既有项目接入/升级：IMPORT-REPORT.md（如存在，含来源、范围、冲突与待补）
 - 正式文档、长期记忆均不属于容量清理对象；任务结束前同步受影响的 docs，详见 policy/project-docs.md。
+
+## V4.3 恢复与检索
+- .ai-memory/policy/workflow-v43.md：可选检查点、交接验证、检索及摘要维护规则。
+- MEMORY-DIGEST.md（按需）：有来源的事实、决策、待办及历史索引。
+- checkpoints/ 和 receipts/（按需）：真实阶段记录与跟踪文件核验回执；不是自动清理目标。
+- 未安装 Python 或未接入 Hooks 的工具继续通过 Markdown 履行相同生命周期。

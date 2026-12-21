@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"ABSOLUTE_SCRIPT_DIR/memory_workflow.py\" --project \"ABSOLUTE_PROJECT_ROOT\" hook-context --event SessionStart"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"ABSOLUTE_SCRIPT_DIR/memory_workflow.py\" --project \"ABSOLUTE_PROJECT_ROOT\" hook-context --event UserPromptSubmit"
+          }
+        ]
+      }
+    ]
+  }
+}

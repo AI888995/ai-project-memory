@@ -1,4 +1,4 @@
-# AI Project Memory Manager V4.2 — 使用说明
+# AI Project Memory Manager V4.3 — 使用说明
 
 本目录是可安装的通用 Agent Skill，不是某个项目的记忆目录。项目实际记忆始终写入用户授权的项目根目录 `.ai-memory/`，所有工具共用。不要把本目录当作项目根目录。
 
@@ -27,3 +27,6 @@ Python 3.8+ 标准库，无外部依赖，执行 `python scripts/check_memory.py
 
 ## V4.2 已有项目接管与正式文档
 已有项目首次接入或旧版升级不得重建历史。依 references/initialization.md 完成盘点、核验、历史及任务继承、资料索引；在 .ai-memory/IMPORT-REPORT.md 记录实际范围、来源、冲突与待补。建立/合并根目录 docs/README.md，按实际项目启用 API、各模块功能说明、数据库脚本、架构、需求设计、部署、测试等分类。已有权威文件原位引用，实际迁移脚本不擅自移动或执行。业务修改后同步受影响文档，未同步列为待办；docs 不纳入清理。详见 references/project-docs.md。可在检查脚本加 --require-docs 检查正式文档入口。
+
+## V4.3 恢复、保存及交接验证
+详见 references/workflow-v43.md。可选 scripts/memory_workflow.py（Python 3.8+ 标准库），提供 resume、checkpoint、verify、accept、docs-check、search、review 和 hook-context；使用 --project 明确真实项目根路径。阶段记录不覆盖旧 Markdown，不采集聊天原文。assets/hooks/session-context.example.json 是需授权、替换路径及实测的 Codex/Claude Code Hook 合并样例；无 Hook 时按项目规则执行，其他工具走相同路径。

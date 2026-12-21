@@ -6,11 +6,28 @@
 
 > **让记忆跟着项目走，而不是跟着某个 AI 工具或账号走。**
 >
-> 当前版本：**V4.2** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
+> 当前版本：**V4.3** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
 
-[下载 V4.2 完整安装包](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.2.zip) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
+[下载 V4.3 完整安装包](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.3.zip) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
 
 ---
+
+## V4.3 本次升级
+
+参考跨工具长期记忆、自动触发与规格变更管理项目的公开思路（[ai-memory](https://github.com/akitaonrails/ai-memory)、[AgentMemory](https://github.com/rohitg00/agentmemory)、[OpenSpec](https://github.com/Fission-AI/OpenSpec)）。实现保持本项目独立的 Markdown 规则、可选标准库脚本和无 Git 工作模式。
+
+| 能力 | V4.3 的实现 |
+| --- | --- |
+| 任务开始自动恢复 | 持续项目规则；可选 resume 读取入口与各任务最近检查点 |
+| 关键节点自动保存 | 工作规则要求实际阶段立即落盘；checkpoint 记录摘要、下一步和显式文件 SHA-256 |
+| 跨工具交接验证 | verify 核对文件变化；accept 只为最新且跟踪状态匹配的交接追加文件核验回执 |
+| 文档一致性核验 | start 检查点建立源码/文档映射，docs-check 检测变化、缺失或漏同步待复核项 |
+| 历史检索 | search 在共享记忆与正式文档 Markdown 中检索路径和行号 |
+| 长期记忆整理 | review 提供重复摘要与已标记完成的任务候选，MEMORY-DIGEST.md 记录有来源的摘要；保留历史 |
+| 工具适配 | Codex / Claude Code 可选 SessionStart、UserPromptSubmit Hook 提示样例；其他工具走同一规则 |
+| 存储和权限 | 无 Git、数据库或 API 强制依赖；继续保护 docs、共享记忆和受管备份 |
+
+脚本不自行采集聊天、执行数据库脚本、删除记忆或判定真实测试完成。Hook 不自动生成真实摘要，阶段记录由 AI 根据实际工作填写。开启原生 Hook 需产品实际支持、用户授权以及实机验证。完整流程见 [V4.3 工作流与本地工具](skill/ai-project-memory/references/workflow-v43.md)。
 
 ## 一、这个 Skill 解决什么问题？
 
@@ -72,11 +89,11 @@ flowchart TD
 
 ### 1. 获取完整 Skill
 
-- **[下载 ai-project-memory-v4.2.zip](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.2.zip)**
+- **[下载 ai-project-memory-v4.3.zip](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.3.zip)**
 - [查看 SKILL.md](skill/ai-project-memory/SKILL.md)
 - [查看安装包内使用说明](skill/ai-project-memory/README.md)
 
-安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.2.zip) 下载原始文件。
+安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.3.zip) 下载原始文件。
 
 解压后保留完整的 `ai-project-memory/` 文件夹，不要只提取 `SKILL.md`：
 
@@ -121,7 +138,7 @@ ai-project-memory/
 
 ### 已有项目首次接入 / 从旧版升级（重要）
 
-本 Skill 不仅适合新项目。已有项目可能已维护多年，包含历史修改日志、各工具项目规则、需求、架构、API、模块说明、数据库脚本、测试和部署文件，不能以空模板覆盖这些资产。V4.2 按以下顺序接管：
+本 Skill 不仅适合新项目。已有项目可能已维护多年，包含历史修改日志、各工具项目规则、需求、架构、API、模块说明、数据库脚本、测试和部署文件，不能以空模板覆盖这些资产。V4.3 按以下顺序接管：
 
 | 阶段 | 实际处理 |
 | --- | --- |
@@ -137,7 +154,7 @@ ai-project-memory/
 已有 V4.1 或早期版本的项目，更新完整 Skill 包后使用下面的提示词即可。已有项目记忆、历史日志、任务和备份策略均保留：
 
 ```text
-使用 ai-project-memory V4.2 接管或升级当前已有项目。
+使用 ai-project-memory V4.3 接管或升级当前已有项目。
 
 先盘点项目现有代码/成果、需求文档、各模块功能说明、API、
 数据库脚本、CHANGELOG、项目规则、旧 AI 记忆及未完成任务。
@@ -187,7 +204,7 @@ ai-project-memory/
 
 本 Skill 采用开放式 Agent Skills 目录结构，不维护固定的工具白名单，也不要求所有工具必须支持同一种插件机制。
 
-下表为 V4.2 内置适配文档所列的**候选接入方式**，实际安装入口、自动加载、文件访问和脚本执行能力需按使用中的产品版本确认。
+下表为 V4.3 内置适配文档所列的**候选接入方式**，实际安装入口、自动加载、文件访问和脚本执行能力需按使用中的产品版本确认。
 
 | AI 工具 | 推荐检查的接入方式 |
 | --- | --- |
@@ -229,6 +246,9 @@ ai-project-memory/
 │   ├── CHANGELOG/                  # 完整历史日志
 │   │   ├── 2026-11.md
 │   │   └── 2026-12.md
+│   ├── MEMORY-DIGEST.md     # 有来源的精简记忆（按需）
+│   ├── checkpoints/         # 真实阶段检查点（按需）
+│   ├── receipts/            # 交接核验回执（按需）
 │   ├── IMPORT-REPORT.md            # 已有项目接入/升级记录（按需）
 │   ├── REQUIREMENTS.md             # 用户确认的需求与验收
 │   ├── ARCHITECTURE.md             # 项目架构、接口及技术栈
@@ -397,7 +417,7 @@ ai-project-memory/
 
 同一个任务对同一个文件原则上只保留首次修改前的基线，除非后续重要阶段另有恢复价值。不默认复制整个项目，不重复备份内容相同的文件，也不把依赖库、构建产物、缓存和凭证整体打包进备份。
 
-### 7.3 V4.2 默认存储策略
+### 7.3 V4.3 默认存储策略（继承旧版）
 
 | 管理项 | 默认建议 |
 | --- | --- |
@@ -421,7 +441,7 @@ ai-project-memory/
 4. 执行前确认没有其他 AI 或进程同时写入，核对清单及实际文件。
 5. 只删除符合条件的受管单元，并记录实际清理结果及恢复影响。
 
-V4.2 不自行启动后台定时任务，不默认删除文件，不把 `.ai-memory/` 纳入清理范围。清理脚本不自动认领用户文件或无清单的历史备份。
+V4.3 不自行启动后台定时任务，不默认删除文件，不把 `.ai-memory/` 纳入清理范围。清理脚本不自动认领用户文件或无清单的历史备份。
 
 更多说明：[临时文件、更新备份与磁盘空间治理](skill/ai-project-memory/references/storage.md)。
 
@@ -495,6 +515,19 @@ python scripts/manage_storage.py --project "D:/Projects/MyProject" --apply
 
 没有 Python 时可由具备文件操作能力的 AI 按相同规则手工核对和管理。
 
+### V4.3 检查点、交接、检索和文档核验
+
+在 Skill 安装目录运行命令，将示例路径、编号、文件及摘要换成真实值。可以由 AI 在任务生命周期自行调用，不要求用户每次手工输入。
+
+```bash
+python scripts/memory_workflow.py --project "D:/Project" resume
+python scripts/memory_workflow.py --project "D:/Project" checkpoint --task TASK-001 --phase start --actor Codex --summary "准备修改订单" --next "核对接口" --map "src/orders.py=docs/API/orders.md"
+python scripts/memory_workflow.py --project "D:/Project" search --query "订单"
+python scripts/memory_workflow.py --project "D:/Project" review
+```
+
+接手者使用实际返回的检查点 ID 运行 verify（核验文件）、accept（对最新 handoff/paused 检查点追加回执）；使用起始检查点运行 docs-check（检查显式文件映射）。具体命令、结果含义、限制与 Hook 示例见 [工作流说明](skill/ai-project-memory/references/workflow-v43.md)。
+
 ## 十一、适用场景
 
 - **软件开发**：网站、后台系统、小程序、自动化工具、脚本和应用。
@@ -552,9 +585,11 @@ python scripts/manage_storage.py --project "D:/Projects/MyProject" --apply
 | [模板目录](skill/ai-project-memory/assets/templates/) | 规则、日志、存储策略等模板 |
 | [脚本目录](skill/ai-project-memory/scripts/) | 可选辅助检查和存储管理脚本 |
 
+新增 V4.3 文档：[完整工作流](skill/ai-project-memory/references/workflow-v43.md)、[Hook 配置示例](skill/ai-project-memory/assets/hooks/session-context.example.json)、[可选脚本](skill/ai-project-memory/scripts/memory_workflow.py)、[自测](skill/ai-project-memory/tests/test_workflow.py)。在 Skill 目录可用 `python -m unittest discover -s tests -v` 执行测试；脚本测试不能替代真实 AI 客户端集成验证。
+
 ## 十四、版本与反馈
 
-当前版本 **V4.2** 增强已有项目接管与旧版增量升级，加入根目录 docs 正式文档管理、接入记录、文档索引及同步规范，并继承 V4.1 的临时文件与安全备份管理机制。旧版 [V4.1 完整安装包](releases/ai-project-memory-v4.1.zip) 仍可下载。
+当前版本 **V4.3** 增加可选检查点、交接文件验证、文档映射检查、历史检索与摘要整理、Hook 提示示例；继承 V4.2 的已有项目接管、docs 正式文档和 V4.1 的存储治理。旧版 [V4.2](releases/ai-project-memory-v4.2.zip) 和 [V4.1](releases/ai-project-memory-v4.1.zip) 完整安装包继续保留。
 
 完整变化见 [版本更新记录](CHANGELOG.md)。
 
