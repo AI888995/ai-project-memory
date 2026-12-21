@@ -2,7 +2,7 @@
 
 ## 1. Install / 安装
 
-[Download V4.6 ZIP](../releases/ai-project-memory-v4.6.zip) and extract the complete `ai-project-memory/` directory. Import/copy the folder using your AI tool's supported installation method. If native Skill loading is unavailable, ask the tool to read SKILL.md and its referenced files.
+[Download latest ZIP](../releases/ai-project-memory.zip) and extract the complete `ai-project-memory/` directory. Import/copy the folder using your AI tool's supported installation method. If native Skill loading is unavailable, ask the tool to read SKILL.md and its referenced files.
 
 支持第三方 Skills CLI 的环境可先列出指定目录中的技能（需 Node.js、npm 与网络）：
 
@@ -33,7 +33,7 @@ Save at task start and meaningful milestones, especially before switching tools.
 
 ## 4. Upgrade / 升级
 
-Replace the installed Skill with the V4.6 folder using the tool's own supported method; keep a copy of the previous Skill if needed. Preserve all project .ai-memory, docs and history. Ask the AI to perform an incremental review. Do not overwrite existing project files with blank templates.
+Replace the installed Skill with the V5.0 folder using the tool's own supported method; keep a copy of the previous Skill if needed. Preserve all project .ai-memory, docs and history. Ask the AI to perform an incremental review. Do not overwrite existing project files with blank templates.
 
 CLI users can consult `npx skills check` / `npx skills update` in the official CLI docs; review the target and version before updating.
 
@@ -58,7 +58,7 @@ python scripts/project_assistant.py --project "D:/Projects/MyProject" dashboard
 
 Review first; apply only after authorization. The initializer creates missing templates only, and never migrates history or overwrites project files. Agents must verify old docs/history and merge relevant rules. Open the dashboard's returned relative path locally; it is a disposable offline snapshot, not a live service. See [V4.5 commands](../skill/ai-project-memory/references/workspace-v45.md).
 
-## 7. V4.6 Context & coordination / 上下文与协作
+## 7. V5.0 Context & coordination / 上下文与协作
 
 ```bash
 python scripts/memory_context.py --project "D:/Project" context --task TASK-001 --query "订单 审批" --budget-bytes 16384

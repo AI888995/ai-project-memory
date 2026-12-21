@@ -94,7 +94,7 @@ def render(d, titles):
     menu=[("overview","总览"),("health","项目检查"),("coordination","记忆与协作"),("tasks","任务状态"),("logs","修改日志"),("docs","正式文档"),("storage","存储与备份"),("tools","工具接入")]
     nav=''.join('<a href="#'+k+'"><span class="dot"></span>'+v+'</a>' for k,v in menu)
     content=''.join([
-        '<header id="overview"><div><h1>项目记忆控制台</h1><p>项目本地快照 · AI Project Memory Manager V4.6</p></div><div class="timestamp">生成时间（UTC）<br>'+e(d["generated_at"])+'</div></header>',
+        '<header id="overview"><div><h1>项目记忆控制台</h1><p>项目本地快照 · AI Project Memory Manager V5.0</p></div><div class="timestamp">生成时间（UTC）<br>'+e(d["generated_at"])+'</div></header>',
         '<div class="banner">离线只读快照；不会自动同步、修复或清理。'+("显示任务与日志标题，可能包含项目机密，请勿外传。" if titles else "元数据模式：不嵌入任务标题、日志摘要或正文。")+' 重新运行 dashboard 命令更新。</div>',
         '<div class="grid4">'+metric("核心文件",str(d["core_present"])+"/"+str(d["core_expected"]),"仅检查存在且非空")+metric("已识别任务",total,"结构化任务表")+metric("待核对 / 错误",count.get("warning",0)+count.get("error",0),str(count.get("error",0))+" 项结构/日志错误")+metric("月度日志 ID",logs["archive_ids"],str(logs["files_checked"])+" 份日志已读取")+'</div>',
         '<div class="columns">'+panel("task-breakdown","任务状态分布",bars,padded=True)+panel("storage-summary","存储空间",volumes,padded=True)+'</div>',
@@ -111,4 +111,4 @@ def render(d, titles):
         panel("tools","AI 工具接入候选",table(["工具 / 入口","项目相对路径","实机状态"],tool_rows),'<small>不安装、不修改配置</small>'),
         '<div class="footer">检查提示不代表业务测试、文档完整性或安全审计。敏感信息模式请使用 doctor --scan-secrets（经授权）。</div>'
     ])
-    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>项目记忆控制台</title><style>'+CSS+'</style></head><body><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">M</div><div>项目共享记忆<small>AI Project Memory</small></div></div><nav class="nav" aria-label="页面导航">'+nav+'</nav><div class="bottom">V4.6 · 本地快照<br>不上传项目数据<br>Git 可选</div></aside><main>'+content+'</main></div><script>'+SCRIPT+'</script></body></html>'
+    return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>项目记忆控制台</title><style>'+CSS+'</style></head><body><div class="layout"><aside class="sidebar"><div class="brand"><div class="logo">M</div><div>项目共享记忆<small>AI Project Memory</small></div></div><nav class="nav" aria-label="页面导航">'+nav+'</nav><div class="bottom">V5.0 · 本地快照<br>不上传项目数据<br>Git 可选</div></aside><main>'+content+'</main></div><script>'+SCRIPT+'</script></body></html>'

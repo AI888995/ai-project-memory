@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V4.6 cooperative task reservations and compare-before-write publication.
+"""V5.0 cooperative task reservations and compare-before-write publication.
 Python 3.8+, standard library only; no Git or service. Not a distributed lock.
 """
 import argparse

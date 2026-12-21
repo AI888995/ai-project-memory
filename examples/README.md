@@ -22,7 +22,7 @@ python examples/dashboard_demo.py --output demo.html
 第二条命令把真实脚本生成的虚构项目仪表盘保存到指定 HTML（不覆盖已有文件），用浏览器本地打开。也可下载仓库内的 [dashboard-preview.html](dashboard-preview.html)。示例的数据不是来自真实客户或客户端。
 
 
-## V4.6 上下文与协作演示 / Context and coordination demo
+## V5.0 上下文与协作演示 / Context and coordination demo
 
 ```bash
 python examples/context_demo.py

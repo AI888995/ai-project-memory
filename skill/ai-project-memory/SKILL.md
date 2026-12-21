@@ -3,7 +3,7 @@ name: ai-project-memory
 description: >-
   管理跨 AI 工具、账号、模型和设备的项目共享记忆、正式项目文档与开发日志。用于已有项目接入、梳理历史资料/API/模块功能/数据库脚本、初始化或迁移 .ai-memory、恢复上下文、开始或继续项目任务、阶段性保存、交接、查询历史、检查及整理记忆、临时文件管理、备份保留与安全清理、项目健康检查、本地可视化、预算化上下文恢复、长期摘要失效核验及多 AI 任务认领和冲突检查。适用于开发、设计、办公和普通文件夹项目；不要求 Git。Use when initializing, resuming, saving, handing over, auditing or organizing project memory and changelogs across agents, tools and accounts. Preserve existing project history, formal documentation, and safe backups; Git is optional.
 ---
-# AI 项目共享记忆管理助手 V4.6
+# AI 项目共享记忆管理助手 V5.0
 
 ## 目标与边界
 
@@ -16,8 +16,8 @@ description: >-
 V4.3 工作流详见 [恢复、检查点、交接验证和检索](references/workflow-v43.md)。实际任务按阶段自动执行规则；原生 Hooks 需实际能力、明确授权和验证，未配置时按同一规则手动调用。
 
 - 初始化 / 迁移 / 升级：读 [初始化与迁移](references/initialization.md)，先盘点并核验已有项目、日志和文档，继承历史及活动任务，建立现状基线与正式 docs 索引；重复运行不得覆盖已有信息。
-- 恢复 / 继续：先完整读适用项目规则与当前用户要求；按 [V4.6 分层上下文](references/context-v46.md) 获取当前任务、核心状态/交接、摘要及相关原文。按需读 docs、模块、日志和实际文件，避免每次全量读取历史。重要约束、截断或遗漏项必须完整核验。简述已确认的状态和下一步；仅恢复模式不自动开始业务修改。
-- 开发 / 设计 / 办公任务：先检查 [V4.6 协作认领与冲突保护](references/coordination-v46.md)，在多人/多 AI 时认领真实任务与拟修改范围；遵守 [任务生命周期](references/lifecycle.md)。在第一次实际修改前保存任务要求；关键节点保存；完成前记录实际结果及交接。
+- 恢复 / 继续：先完整读适用项目规则与当前用户要求；按 [V5.0 分层上下文](references/context-v46.md) 获取当前任务、核心状态/交接、摘要及相关原文。按需读 docs、模块、日志和实际文件，避免每次全量读取历史。重要约束、截断或遗漏项必须完整核验。简述已确认的状态和下一步；仅恢复模式不自动开始业务修改。
+- 开发 / 设计 / 办公任务：先检查 [V5.0 协作认领与冲突保护](references/coordination-v46.md)，在多人/多 AI 时认领真实任务与拟修改范围；遵守 [任务生命周期](references/lifecycle.md)。在第一次实际修改前保存任务要求；关键节点保存；完成前记录实际结果及交接。
 - 正式文档梳理 / 同步：读 [正式项目文档](references/project-docs.md)，建立或合并根目录 docs/ 索引，按实际证据和模块维护说明、API、数据库脚本索引等；不任意移动或执行已有脚本。
 - 保存 / 交接：沿用任务编号，记录已做、未做、文件、验证、风险、下一步及最后保存时间；按 [日志规范](references/changelog.md) 记录正式事件。
 - 查询历史：按日期、任务号、模块、文件、关键词检索索引和月度归档；区分历史事实、当前要求、代码现实和推测；给出来源路径/条目。
@@ -28,7 +28,7 @@ V4.3 工作流详见 [恢复、检查点、交接验证和检索](references/wor
 
 ## 统一数据位置
 
-`.ai-memory/README.md` 是索引；`PROJECT.md` 项目背景；`STATUS.md` 当前真实状态；`TASKS.md` 当前任务；`HANDOVER.md` 最新交接；`CHANGELOG.md` 近期主日志及归档索引；`CHANGELOG/YYYY-MM.md` 完整月度日志。已有项目接入/升级时记录 `.ai-memory/IMPORT-REPORT.md`。根目录 `docs/` 是正式项目文档入口，包含 `README.md` 索引及适用的 API、各模块功能说明、数据库脚本等；已有权威资料优先引用，不复制成另一套记忆。V4.6 按需维护 MEMORY-DIGEST.md、context/DIGEST-SOURCES.json（摘要来源封签）、coordination/active 与 history（认领记录）；检查点与回执分别存 checkpoints/、receipts/（可选脚本追加，不自动清理）；其他长期记忆按项目需要启用；参考 [目录与模板](references/structure.md)。保持所有日志在 `.ai-memory/`，不创建独立工具记忆副本。根目录 `AI临时目录文件/` 存可丢弃的临时文件，`AI更新备份/` 存受控的更新前备份；不得在 `.ai-memory/` 中积累此类文件。根目录 `AGENTS.md` 是推荐的持续规则入口，不假定所有工具自动读取它。
+`.ai-memory/README.md` 是索引；`PROJECT.md` 项目背景；`STATUS.md` 当前真实状态；`TASKS.md` 当前任务；`HANDOVER.md` 最新交接；`CHANGELOG.md` 近期主日志及归档索引；`CHANGELOG/YYYY-MM.md` 完整月度日志。已有项目接入/升级时记录 `.ai-memory/IMPORT-REPORT.md`。根目录 `docs/` 是正式项目文档入口，包含 `README.md` 索引及适用的 API、各模块功能说明、数据库脚本等；已有权威资料优先引用，不复制成另一套记忆。V5.0 按需维护 MEMORY-DIGEST.md、context/DIGEST-SOURCES.json（摘要来源封签）、coordination/active 与 history（认领记录）；检查点与回执分别存 checkpoints/、receipts/（可选脚本追加，不自动清理）；其他长期记忆按项目需要启用；参考 [目录与模板](references/structure.md)。保持所有日志在 `.ai-memory/`，不创建独立工具记忆副本。根目录 `AI临时目录文件/` 存可丢弃的临时文件，`AI更新备份/` 存受控的更新前备份；不得在 `.ai-memory/` 中积累此类文件。根目录 `AGENTS.md` 是推荐的持续规则入口，不假定所有工具自动读取它。
 
 ## 硬性执行要求
 
@@ -47,7 +47,7 @@ V4.3 工作流详见 [恢复、检查点、交接验证和检索](references/wor
 
 存储清理：任务开始、结束、大备份前检查占用；仅在用户明确批准本次清理或已启用经确认的自动清理策略时执行。可选 Python 3.8+ 脚本 `python scripts/manage_storage.py --project <项目根目录>` 默认预览，`--apply` 执行本次计划（须授权）；脚本不自动运行、不调度、不清理未受管文件。
 
-## V4.6 必要流程（可选本地脚本、无额外依赖）
+## V5.0 必要流程（可选本地脚本、无额外依赖）
 
 1. 读完整规则；使用 `memory_context.py --project PROJECT context --task ID --query "关键词"` 生成有来源及严格 UTF-8 输出预算的上下文；核对省略/过期摘要和实际原文。Token 仅粗估，不是实际计费；不能省略必要业务约束。按 context-v46.md 维护摘要及来源封签，保留历史。
 2. 多 AI 工作前使用 `memory_coordination.py --project PROJECT list` 和 `claim`（预览，获准后 --apply）；重叠任务/目录拒绝，按范围使用 guard、续约。无可靠共享文件系统/脚本时安排单写者。

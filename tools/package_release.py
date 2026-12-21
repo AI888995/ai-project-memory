@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skill" / "ai-project-memory"
-VERSION = "4.6"
+VERSION = "5.0"
 
 def source_files():
     paths = {}
@@ -54,7 +54,7 @@ def main():
             if "ai-project-memory/" + required not in paths:
                 raise ValueError("Required file missing: " + required)
         folder = ROOT / "releases"
-        path = folder / ("ai-project-memory-v" + VERSION + ".zip")
+        path = folder / "ai-project-memory.zip"
         if not args.check:
             folder.mkdir(exist_ok=True)
             with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as z:

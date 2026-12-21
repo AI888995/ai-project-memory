@@ -61,4 +61,4 @@
 
 V4.3 检查点与回执只由实际阶段产生，保留原始历史；按 workflow-v43.md 检查点不替代任务、正式日志或备份，摘要不删除或重写原始资料。
 
-V4.6 可选目录：.ai-memory/context/DIGEST-SOURCES.json（摘要来源指纹）、.ai-memory/coordination/active/（活动认领）、.ai-memory/coordination/history/（释放记录）、.ai-memory/coordination/.writer-lock/（短写锁，崩溃后人工核验）。不参与容量清理；旧项目仅增量补缺，现有记忆不移动或覆盖。
+V5.0 可选目录：.ai-memory/context/DIGEST-SOURCES.json（摘要来源指纹）、.ai-memory/coordination/active/（活动认领）、.ai-memory/coordination/history/（释放记录）、.ai-memory/coordination/.writer-lock/（短写锁，崩溃后人工核验）。不参与容量清理；旧项目仅增量补缺，现有记忆不移动或覆盖。

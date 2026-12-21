@@ -53,5 +53,5 @@ jobs:
         run: python examples/handoff_demo.py
       - name: Run dashboard fixture
         run: python examples/dashboard_demo.py
-      - name: Run V4.6 bounded context and coordination fixture
+      - name: Run bounded context and coordination fixture
         run: python examples/context_demo.py

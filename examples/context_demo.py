@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actual V4.6 CLI demonstration on a synthetic, disposable no-Git project."""
+"""Actual V5.0 CLI demonstration on a synthetic, disposable no-Git project."""
 import json
 from pathlib import Path
 import subprocess

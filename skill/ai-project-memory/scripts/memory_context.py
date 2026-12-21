@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V4.6 bounded, source-linked retrieval and digest freshness checks.
+"""V5.0 bounded, source-linked retrieval and digest freshness checks.
 No external model, embedding, Git, network or vector database.
 """
 import argparse

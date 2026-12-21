@@ -6,9 +6,9 @@
 
 An open, local-file Agent Skill for persistent context, project changelogs, documentation, task handoffs and safe backup management. Use it across AI agents, models, accounts and devices when they have access to the same project.
 
-**V4.6** · [MIT License](LICENSE) · Git optional · Python optional
+**V5.0** · [MIT License](LICENSE) · Git optional · Python optional
 
-[Download V4.6 ZIP](releases/ai-project-memory-v4.6.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
+[Download latest ZIP](releases/ai-project-memory.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
 
 ## Why?
 
@@ -21,7 +21,7 @@ When your AI assistant runs out of credits, you switch accounts, start a new con
 - **Safer storage:** temporary files and backups have separate root directories; preview cleanup and protect memory, docs, active work and recovery points.
 - **Optional verification:** checkpoint file hashes, detect modifications, record latest-handoff receipts, search recorded history and flag mapped documentation changes.
 
-## New in V4.6
+## Current capabilities
 
 - Progressive context (rules, hot memory, modules/docs, history) with literal task/keyword lookup and source-line evidence. The JSON output is bounded to 4,096–65,536 UTF-8 bytes (16,384 default); token estimates are rough, not model-specific.
 - Source-hash seal for reviewed memory digests: changes in the digest or declared sources invalidate automatic inclusion. No history is deleted and semantic verification is still required.
@@ -138,6 +138,6 @@ python tools/package_release.py --check
 
 Rebuild with `python tools/package_release.py`. The release ZIP contains the complete canonical skill and its license, with file contents verified against the source.
 
-[Contributing](CONTRIBUTING.md) · [Issues](https://github.com/AI888995/ai-project-memory/issues) · [Publishing](docs/PUBLISHING.md) · [Previous versions](releases/)
+[Contributing](CONTRIBUTING.md) · [Issues](https://github.com/AI888995/ai-project-memory/issues) · [Publishing](docs/PUBLISHING.md) · [Latest package](releases/ai-project-memory.zip)
 
 Licensed under [MIT](LICENSE). Contributions and non-sensitive real-client reports are welcome.

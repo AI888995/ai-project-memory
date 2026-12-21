@@ -1,4 +1,4 @@
-"""V4.6 offline integration tests; no real AI client or network."""
+"""V5.0 offline integration tests; no real AI client or network."""
 import hashlib
 import json
 import os

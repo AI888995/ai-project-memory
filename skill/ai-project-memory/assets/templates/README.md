@@ -29,5 +29,5 @@ CHANGELOG/YYYY-MM.md、sessions/、modules/ 及实际存在的长期记忆文件
 
 - V4.5 可选项目辅助工具见 `.ai-memory/policy/workspace-v45.md`：初始化先预览并只补缺失，项目健康检查、工具候选识别、备份恢复预览默认只读；仪表盘生成于根临时目录，默认不嵌入项目正文。已有规则核对后增量合并，禁止把模板初始化当成真实历史继承或业务验收。
 
-## V4.6 分层上下文与协作
+## V5.0 分层上下文与协作
 按 policy/context-v46.md 只取任务相关证据（适用规则必须完整阅读）；MEMORY-DIGEST.md 源清单封签 context/DIGEST-SOURCES.json，源变化需复核。policy/coordination-v46.md 说明多 AI 任务/路径认领、发布和释放；coordination/ 为协作记录，非清理目标。
