@@ -363,3 +363,47 @@ code { color: var(--accent); font-size: .94em; }
     background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
   }
 }
+
+/* Keep the complete illustration inside each feature panel. */
+.feature-art { display: block; }
+.feature-art img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; padding: 4px 12px;
+}
+.guide { isolation: isolate; overflow: hidden; }
+.guide::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 420px; height: 420px; right: -155px; top: -235px; border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 19px, rgb(117 136 255 / .17) 20px 21px, transparent 22px 34px);
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 72%);
+}
+.guide-steps {
+  position: relative; padding: 26px; gap: 22px;
+  border: 1px solid var(--line-bright); border-radius: 20px;
+  background: linear-gradient(135deg, rgb(var(--surface-rgb) / var(--glass-alpha)), rgb(var(--surface-rgb) / .94));
+  box-shadow: inset 0 1px 0 rgb(164 186 255 / .12), var(--shadow);
+}
+.guide-steps::before {
+  content: ""; position: absolute; left: 52px; right: 26px; top: 53px; height: 1px;
+  background: linear-gradient(90deg, #798cff, #65dfff 48%, #aa80ff 85%, transparent);
+  box-shadow: 0 0 10px rgb(106 152 255 / .38);
+}
+.guide-steps li { border: 0; padding: 0 8px 0 0; }
+.guide-steps li::before { display: none; }
+.guide-node {
+  position: relative; z-index: 1; width: 54px; height: 54px; display: grid; place-items: center;
+  margin-bottom: 16px; border: 1px solid #637bdb; border-radius: 50%;
+  color: #bceeff; background: linear-gradient(145deg, #304981, #172549 70%);
+  box-shadow: 0 0 0 4px rgb(93 125 255 / .09), 0 0 20px rgb(84 112 255 / .27), inset 0 1px 2px rgb(183 218 255 / .35);
+}
+.guide-node .icon { width: 25px; height: 25px; }
+.guide-steps li > span { font-size: 12px; line-height: 1.4; margin: 0 0 5px; letter-spacing: .10em; opacity: 1; }
+@media (max-width: 680px) {
+  .guide-steps { padding: 20px; gap: 20px; }
+  .guide-steps::before { top: 34px; bottom: 30px; left: 42px; right: auto; width: 1px; height: auto; background: linear-gradient(#798cff, #65dfff, #aa80ff); }
+  .guide-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 15px; padding: 0; }
+  .guide-node { width: 44px; height: 44px; margin: 0; grid-column: 1; grid-row: 1 / 4; }
+  .guide-node .icon { width: 21px; height: 21px; }
+  .guide-steps li > span, .guide-steps li h3, .guide-steps li p { grid-column: 2; }
+  .guide-steps li h3 { font-size: 19px; }
+}
