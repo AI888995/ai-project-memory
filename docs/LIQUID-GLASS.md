@@ -21,3 +21,5 @@ Three.js 以本地文件提供，许可证位于 `website/vendor/three/LICENSE`�
 ## 检查
 
 运行 `python3 tools/build_website.py --check` 和 `python3 tools/check_website.py` 检查提示词、资源及页面结构。安装 Node.js 后，检查脚本还会验证站点脚本语法。GitHub Pages 发布流程会先执行这些检查。
+
+修改样式后，请同步更新首页中 styles.css 的 rev 参数为该文件 SHA-256 的前 12 位。检查脚本会校验该值，确保浏览器及时加载新样式。

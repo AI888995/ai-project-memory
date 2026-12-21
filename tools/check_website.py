@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate the static website before publishing to GitHub Pages."""
+import hashlib
 import json
 import re
 import shutil
@@ -64,7 +65,10 @@ def main():
                  "vendor/three/LICENSE", "vendor/glasswork-lens.js", "vendor/GLASSWORK-LICENSE.txt"):
         assert (SITE / path).is_file(), "Missing vendor resource: " + path
 
-    css = (SITE / "styles.css").read_text(encoding="utf-8")
+    css_bytes = (SITE / "styles.css").read_bytes()
+    rev = hashlib.sha256(css_bytes).hexdigest()[:12]
+    assert "styles.css?rev=" + rev in page.references, "Update the stylesheet cache revision"
+    css = css_bytes.decode("utf-8")
     for feature in ("prefers-reduced-motion", "prefers-reduced-transparency", "forced-colors",
                     ':root[data-theme="light"]', ".feature-card", ".install-workspace"):
         assert feature in css, "Missing style feature: " + feature
