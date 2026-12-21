@@ -12,7 +12,7 @@
 >
 > 当前版本：**V5.0** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
 
-[下载最新完整安装包](releases/ai-project-memory.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
+[项目官网](https://ai888995.github.io/ai-project-memory/) · [下载最新完整安装包](releases/ai-project-memory.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
 
 ---
 

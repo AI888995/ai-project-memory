@@ -20,6 +20,12 @@ gh repo edit AI888995/ai-project-memory --description "Cross-agent project memor
 
 V5.0 发布工作流先验证源码与安装包，发布并校验最新附件后，清理历史版本的项目安装 ZIP 及其校验文件。保留历史标签、发布说明和变更记录。发布失败时在 Actions 检查并重新运行 Publish V5.0。已有同名发布附件内容不一致时工作流会停止，需人工核对。
 
+## 项目官网
+
+官网由 GitHub Pages 托管在 https://ai888995.github.io/ai-project-memory/。页面源码在 website/，安装提示词从中文 README.md 的工具安装章节生成。修改该章节后运行 python tools/build_website.py，再运行 python tools/build_website.py --check。
+
+仓库 Settings → Pages 的发布来源选择 GitHub Actions。推送网站文件、README 或生成脚本后，Publish project website 工作流会校验提示词并部署。仓库 About 的 Website 字段可填写上述官网地址。
+
 ## 搜索与技能目录
 
 [Skills CLI](https://github.com/vercel-labs/skills) 支持从公开仓库安装技能；[快速开始](QUICKSTART.md) 提供技能目录入口。skills.sh 等第三方目录的发现、收录与排名由各平台管理，本仓库无法保证。
