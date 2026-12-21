@@ -1,0 +1,27 @@
+name: Bug / 问题反馈
+description: Report an observed problem with project memory, installation or handoff.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 问题描述
+      description: Include expected and actual behavior. Do not paste credentials, private conversations or proprietary source files.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, OS, AI tool / 版本、系统、AI 工具
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction / 复现步骤
+      description: Use a small non-sensitive example. Mark unverified steps.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional information / 补充说明

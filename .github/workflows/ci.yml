@@ -1,0 +1,46 @@
+name: Skill CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skill/**"
+      - "tools/**"
+      - "examples/**"
+      - "releases/**"
+      - "LICENSE"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "skill/**"
+      - "tools/**"
+      - "examples/**"
+      - "releases/**"
+      - "LICENSE"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.8", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test workflow features
+        run: python -m unittest discover -s skill/ai-project-memory/tests -v
+      - name: Validate release package
+        run: python tools/package_release.py --check
+      - name: Run no-Git handoff example
+        run: python examples/handoff_demo.py

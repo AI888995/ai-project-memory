@@ -1,8 +1,18 @@
-# AI Project Memory Manager V4.3 — 使用说明
+# AI Project Memory Manager V4.4 — 使用说明
 
 本目录是可安装的通用 Agent Skill，不是某个项目的记忆目录。项目实际记忆始终写入用户授权的项目根目录 `.ai-memory/`，所有工具共用。不要把本目录当作项目根目录。
 
 ## 安装
+
+V4.4 延续 V4.3 的核心工作流，新增开源许可与更便捷的发布和安装指南。完整项目介绍、英文说明和示例见 [GitHub 仓库](https://github.com/AI888995/ai-project-memory)。采用 [MIT 许可证](LICENSE)。
+
+如使用第三方 Skills CLI（需 Node.js/npm、网络），可使用：
+
+```bash
+npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-project-memory --skill ai-project-memory
+```
+
+真实客户端安装需按产品版本验证；无 CLI 时按以下手动方式使用。升级请替换已安装的 Skill 文件夹，不覆盖项目中已存在的记忆、日志及 docs。
 1. 解压，保留完整 `ai-project-memory/` 文件夹（包含 SKILL.md、references、assets、scripts）。
 2. 在支持本地技能导入的产品中选择此目录或按产品要求选择 ZIP；在支持技能目录的工具中复制完整目录到其实际支持的技能位置。各工具版本差异见 references/adapters.md。
 3. 打开需要管理的实际项目，授予必要的本地读写权限。

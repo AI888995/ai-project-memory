@@ -1,0 +1,57 @@
+name: Publish V4.4
+on:
+  push:
+    branches: [main]
+    paths:
+      - "releases/ai-project-memory-v4.4.zip"
+      - ".github/workflows/publish-v4.4.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+concurrency:
+  group: release-v4.4
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s skill/ai-project-memory/tests -v
+      - run: python tools/package_release.py --check
+      - run: python examples/handoff_demo.py
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish only if the tag/release does not already exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if gh release view v4.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Existing release v4.4 preserved."
+            exit 0
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v4.4 >/dev/null 2>&1; then
+            echo "Existing tag v4.4 found; resolve manually rather than reusing or moving it."
+            exit 1
+          fi
+          sha256sum releases/ai-project-memory-v4.4.zip > releases/ai-project-memory-v4.4.zip.sha256
+          gh release create v4.4 releases/ai-project-memory-v4.4.zip releases/ai-project-memory-v4.4.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "AI Project Memory Manager V4.4" \
+            --notes-file docs/RELEASE-v4.4.md --latest

@@ -1,0 +1,112 @@
+# AI Project Memory Manager
+
+[简体中文](README.md) | **English**
+
+**Keep project memory with your project, not an AI tool or account.**
+
+An open, local-file Agent Skill for persistent context, project changelogs, documentation, task handoffs and safe backup management. Use it across AI agents, models, accounts and devices when they have access to the same project.
+
+**V4.4** · [MIT License](LICENSE) · Git optional · Python optional
+
+[Download V4.4 ZIP](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.4.zip) · [Quick start](docs/QUICKSTART.md) · [Source skill](skill/ai-project-memory/) · [Changelog](CHANGELOG.md)
+
+## Why?
+
+When your AI assistant runs out of credits, you switch accounts, start a new conversation or hand off a task, the next assistant may not know what is already finished, why decisions were made or which tasks remain. This skill guides agents to save **verified project context** directly in the project.
+
+- **Shared memory:** current state, requirements, decisions, tasks, handoffs and monthly changelogs.
+- **Existing projects first:** inventory and merge old logs, rules and documentation without overwriting valuable history.
+- **Formal docs:** API contracts, module descriptions, database scripts, architecture, tests and deployment documents. Keep authoritative files in place.
+- **No mandatory Git:** full manual Markdown workflow, optional Python helpers.
+- **Safer storage:** temporary files and backups have separate root directories; preview cleanup and protect memory, docs, active work and recovery points.
+- **Optional verification:** checkpoint file hashes, detect modifications, record latest-handoff receipts, search recorded history and flag mapped documentation changes.
+
+## See it work
+
+![Recorded CLI fixture demonstration](examples/handoff-demo.gif)
+
+The demo runs the actual optional CLI against a disposable non-Git project, with simulated agent labels. It is **not** a recording or compatibility test of two live AI clients.
+
+```bash
+python examples/handoff_demo.py
+```
+
+[Demo details](examples/README.md) · [Actual output](examples/demo-output.txt)
+
+## Install
+
+**ZIP/manual:** extract the complete folder, preserving SKILL.md, references, assets, scripts and LICENSE. Use the tool's supported skill import or ask it to read SKILL.md and related files if native skill installation is unavailable.
+
+**Optional Skills CLI:** Node.js/npm and network access required. Review the third-party installer and choose the appropriate target and scope:
+
+```bash
+npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-project-memory --list
+npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-project-memory --skill ai-project-memory
+```
+
+The command follows the [Skills CLI documentation](https://github.com/vercel-labs/skills). Actual installation and catalog indexing are not yet verified for this project. Manual installation remains available.
+
+## Use in a new or existing project
+
+Open the actual project directory, not the installed Skill directory.
+
+> Use ai-project-memory to initialize or upgrade the current project. Inventory existing logs, rules, tasks and docs; verify and preserve history; merge missing files without overwriting existing content. Do not initialize Git, change business functionality or execute SQL scripts.
+
+During work:
+
+> Save the current task, actual changes, verification status, outstanding work and next steps using ai-project-memory.
+
+Switching agents or accounts:
+
+> Recover shared project memory and the latest handoff, verify actual files and explain the next step. Do not modify business files unless requested.
+
+Illustrative project layout (only create relevant files; preserve existing authoritative sources):
+
+```text
+my-project/
+├── AGENTS.md
+├── .ai-memory/                # Shared project context
+│   ├── README.md
+│   ├── STATUS.md
+│   ├── TASKS.md
+│   ├── HANDOVER.md
+│   ├── CHANGELOG.md
+│   ├── CHANGELOG/             # Monthly history
+│   └── checkpoints/          # Optional CLI records
+├── docs/                      # Formal project documentation
+│   ├── API/
+│   ├── 各模块功能说明/          # Module documentation
+│   └── 数据库脚本/              # Database scripts
+├── AI临时目录文件/             # AI temporary files
+├── AI更新备份/                # Managed AI change backups
+└── ...                       # Existing project files
+```
+
+Read the [Chinese full guide](README.md) and [bilingual quick start](docs/QUICKSTART.md). The detailed skill rules are primarily Chinese, with English discovery keywords.
+
+## Tool compatibility and boundaries
+
+Codex, Claude Code, Cursor, Google Antigravity, DeepSeek Harness, TRAE, WorkBuddy, Qoder, ZCode, and other AI coding/office assistants are candidate environments, not a certified compatibility list. Any tool with authorized file access can follow the manual workflow. The actual native skill loading and optional hook capability depend on product version, permissions and real testing.
+
+- This is not a chat-history synchronization or cloud service. Unsaved chat content cannot be recovered.
+- No mandatory Git, database, external API, or Python for the core Markdown rules.
+- Optional Python scripts require Python 3.8+ and use only the standard library.
+- No automatic background cleanup, secret collection or upload. Keep sensitive information out of memory.
+- Coordinate concurrent writers or use sequential edits; never silently overwrite conflicts.
+- File hash verification does not prove application correctness. Always preserve truthful test status.
+
+[Compatibility and real-client smoke tests](docs/COMPATIBILITY.md) · [Detailed workflow](skill/ai-project-memory/references/workflow-v43.md)
+
+## Development and contributions
+
+```bash
+python -m unittest discover -s skill/ai-project-memory/tests -v
+python examples/handoff_demo.py
+python tools/package_release.py --check
+```
+
+Rebuild with `python tools/package_release.py`. The release ZIP contains the complete canonical skill and its license, with file contents verified against the source.
+
+[Contributing](CONTRIBUTING.md) · [Issues](https://github.com/AI888995/ai-project-memory/issues) · [Publishing](docs/PUBLISHING.md) · [Previous versions](releases/)
+
+Licensed under [MIT](LICENSE). Contributions and non-sensitive real-client reports are welcome.

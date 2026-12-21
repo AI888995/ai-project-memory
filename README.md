@@ -1,18 +1,34 @@
 # AI Project Memory Manager
 
+**简体中文** | [English](README.en.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/Version-4.4-brightgreen.svg)](CHANGELOG.md)
+
 **AI 项目共享记忆管理助手**
 
 跨 AI 工具、跨账号、跨模型的通用项目记忆、开发日志、正式项目文档、任务交接与备份管理 Skill。
 
 > **让记忆跟着项目走，而不是跟着某个 AI 工具或账号走。**
 >
-> 当前版本：**V4.3** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
+> 当前版本：**V4.4** ｜ Git：可选 ｜ 默认本地文件存储 ｜ 支持开发、设计、办公等项目
 
-[下载 V4.3 完整安装包](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.3.zip) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
+[下载 V4.4 完整安装包](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.4.zip) · [快速开始](docs/QUICKSTART.md) · [查看 Skill 源码](skill/ai-project-memory/) · [版本更新记录](CHANGELOG.md)
 
 ---
 
-## V4.3 本次升级
+## V4.4 新增：公开发布与使用体验
+
+- MIT 开源许可证、英文首页、双语快速开始和公开贡献指南，方便更多用户阅读、安装与参与。
+- ZIP 手动安装保留；新增第三方 Skills CLI 的精确技能目录入口。
+- 新增真实 CLI 的无 Git 交接示例、可复现打包与内容校验；提供 Windows / Linux 自动测试及正式 Release 发布工作流。
+- 不改变原有共享记忆结构、已有项目接入流程、任务生命周期与存储保护策略。旧版本完整保留。
+
+![实际 CLI 测试的交接演示](examples/handoff-demo.gif)
+
+本演示使用模拟执行者 A/B 在独立临时项目中真实运行脚本，并非两个真实 AI 客户端的实机录屏。
+[亲自运行演示](examples/README.md) · [实际输出](examples/demo-output.txt) · [工具兼容性与实测清单](docs/COMPATIBILITY.md)
+
+## V4.3 核心工作流（V4.4 延续）
 
 参考跨工具长期记忆、自动触发与规格变更管理项目的公开思路（[ai-memory](https://github.com/akitaonrails/ai-memory)、[AgentMemory](https://github.com/rohitg00/agentmemory)、[OpenSpec](https://github.com/Fission-AI/OpenSpec)）。实现保持本项目独立的 Markdown 规则、可选标准库脚本和无 Git 工作模式。
 
@@ -89,11 +105,11 @@ flowchart TD
 
 ### 1. 获取完整 Skill
 
-- **[下载 ai-project-memory-v4.3.zip](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.3.zip)**
+- **[下载 ai-project-memory-v4.4.zip](https://github.com/AI888995/ai-project-memory/raw/refs/heads/main/releases/ai-project-memory-v4.4.zip)**
 - [查看 SKILL.md](skill/ai-project-memory/SKILL.md)
 - [查看安装包内使用说明](skill/ai-project-memory/README.md)
 
-安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.3.zip) 下载原始文件。
+安装包保存在仓库的 [`releases/` 目录](releases/)，也可以通过 [ZIP 文件页面](releases/ai-project-memory-v4.4.zip) 下载原始文件。
 
 解压后保留完整的 `ai-project-memory/` 文件夹，不要只提取 `SKILL.md`：
 
@@ -107,6 +123,17 @@ ai-project-memory/
 ```
 
 ### 2. 安装到 AI 工具
+
+**可选 Skills CLI 安装（需要 Node.js/npm 和网络）**
+
+```bash
+npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-project-memory --list
+npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-project-memory --skill ai-project-memory
+```
+
+按第三方 [Skills CLI](https://github.com/vercel-labs/skills) 提示选择实际工具和安装范围；首次运行先核对来源和权限。当前未验证具体客户端的 CLI 安装结果或第三方目录收录。无需 Node.js 的用户使用 ZIP 即可。
+
+**手动安装（通用备选）**
 
 如果工具支持导入本地 Skill，选择完整技能文件夹或按照该工具要求导入 ZIP；如果工具支持项目级 Skills，也可将完整技能目录放入其支持的位置。
 
@@ -138,7 +165,7 @@ ai-project-memory/
 
 ### 已有项目首次接入 / 从旧版升级（重要）
 
-本 Skill 不仅适合新项目。已有项目可能已维护多年，包含历史修改日志、各工具项目规则、需求、架构、API、模块说明、数据库脚本、测试和部署文件，不能以空模板覆盖这些资产。V4.3 按以下顺序接管：
+本 Skill 不仅适合新项目。已有项目可能已维护多年，包含历史修改日志、各工具项目规则、需求、架构、API、模块说明、数据库脚本、测试和部署文件，不能以空模板覆盖这些资产。V4.4 延续以下接管顺序：
 
 | 阶段 | 实际处理 |
 | --- | --- |
@@ -154,7 +181,7 @@ ai-project-memory/
 已有 V4.1 或早期版本的项目，更新完整 Skill 包后使用下面的提示词即可。已有项目记忆、历史日志、任务和备份策略均保留：
 
 ```text
-使用 ai-project-memory V4.3 接管或升级当前已有项目。
+使用 ai-project-memory V4.4 接管或升级当前已有项目。
 
 先盘点项目现有代码/成果、需求文档、各模块功能说明、API、
 数据库脚本、CHANGELOG、项目规则、旧 AI 记忆及未完成任务。
@@ -204,7 +231,7 @@ ai-project-memory/
 
 本 Skill 采用开放式 Agent Skills 目录结构，不维护固定的工具白名单，也不要求所有工具必须支持同一种插件机制。
 
-下表为 V4.3 内置适配文档所列的**候选接入方式**，实际安装入口、自动加载、文件访问和脚本执行能力需按使用中的产品版本确认。
+下表为 本版本内置适配文档所列的**候选接入方式**，实际安装入口、自动加载、文件访问和脚本执行能力需按使用中的产品版本确认。
 
 | AI 工具 | 推荐检查的接入方式 |
 | --- | --- |
@@ -417,7 +444,7 @@ ai-project-memory/
 
 同一个任务对同一个文件原则上只保留首次修改前的基线，除非后续重要阶段另有恢复价值。不默认复制整个项目，不重复备份内容相同的文件，也不把依赖库、构建产物、缓存和凭证整体打包进备份。
 
-### 7.3 V4.3 默认存储策略（继承旧版）
+### 7.3 V4.4 默认存储策略（继承旧版）
 
 | 管理项 | 默认建议 |
 | --- | --- |
@@ -441,7 +468,7 @@ ai-project-memory/
 4. 执行前确认没有其他 AI 或进程同时写入，核对清单及实际文件。
 5. 只删除符合条件的受管单元，并记录实际清理结果及恢复影响。
 
-V4.3 不自行启动后台定时任务，不默认删除文件，不把 `.ai-memory/` 纳入清理范围。清理脚本不自动认领用户文件或无清单的历史备份。
+本 Skill 不自行启动后台定时任务，不默认删除文件，不把 `.ai-memory/` 纳入清理范围。清理脚本不自动认领用户文件或无清单的历史备份。
 
 更多说明：[临时文件、更新备份与磁盘空间治理](skill/ai-project-memory/references/storage.md)。
 
@@ -589,7 +616,12 @@ python scripts/memory_workflow.py --project "D:/Project" review
 
 ## 十四、版本与反馈
 
-当前版本 **V4.3** 增加可选检查点、交接文件验证、文档映射检查、历史检索与摘要整理、Hook 提示示例；继承 V4.2 的已有项目接管、docs 正式文档和 V4.1 的存储治理。旧版 [V4.2](releases/ai-project-memory-v4.2.zip) 和 [V4.1](releases/ai-project-memory-v4.1.zip) 完整安装包继续保留。
+当前版本 **V4.4** 完善开放发布、双语说明、标准化安装发现、示例、贡献流程与可验证打包。继承 V4.3 检查点、交接验证、文档映射检查、历史检索与摘要整理，V4.2 已有项目接管、docs 正式文档及 V4.1 存储治理。
+
+旧版安装包：[V4.3](releases/ai-project-memory-v4.3.zip) · [V4.2](releases/ai-project-memory-v4.2.zip) · [V4.1](releases/ai-project-memory-v4.1.zip)。
+
+[GitHub Releases](https://github.com/AI888995/ai-project-memory/releases) · [参与贡献](CONTRIBUTING.md) · [项目发布与推广指引](docs/PUBLISHING.md) · [MIT 许可证](LICENSE)
+
 
 完整变化见 [版本更新记录](CHANGELOG.md)。
 

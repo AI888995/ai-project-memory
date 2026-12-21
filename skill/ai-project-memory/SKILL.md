@@ -1,9 +1,9 @@
 ---
 name: ai-project-memory
 description: >-
-  管理跨 AI 工具、账号、模型和设备的项目共享记忆、正式项目文档与开发日志。用于已有项目接入、梳理历史资料/API/模块功能/数据库脚本、初始化或迁移 .ai-memory、恢复上下文、开始或继续项目任务、阶段性保存、交接、查询历史、检查及整理记忆、临时文件管理、备份保留与安全清理。适用于开发、设计、办公和普通文件夹项目；不要求 Git。Use when initializing, resuming, saving, handing over, auditing or organizing project memory and changelogs across agents.
+  管理跨 AI 工具、账号、模型和设备的项目共享记忆、正式项目文档与开发日志。用于已有项目接入、梳理历史资料/API/模块功能/数据库脚本、初始化或迁移 .ai-memory、恢复上下文、开始或继续项目任务、阶段性保存、交接、查询历史、检查及整理记忆、临时文件管理、备份保留与安全清理。适用于开发、设计、办公和普通文件夹项目；不要求 Git。Use when initializing, resuming, saving, handing over, auditing or organizing project memory and changelogs across agents, tools and accounts. Preserve existing project history, formal documentation, and safe backups; Git is optional.
 ---
-# AI 项目共享记忆管理助手 V4.3
+# AI 项目共享记忆管理助手 V4.4
 
 ## 目标与边界
 

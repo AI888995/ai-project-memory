@@ -1,0 +1,10 @@
+AI Project Memory — local CLI demonstration
+Disposable project | No Git | Simulated actors A and B
+[A] Start checkpoint saved.
+[A] Document check: REVIEW REQUIRED (source changed).
+[A] Handoff saved with SHA-256 for two files.
+[B] Latest task checkpoint recovered.
+[B] File verification passed; receipt recorded.
+[B] Subsequent file change detected; stale acceptance refused.
+PASS | No Git, account data or external API required.
+File checks do not establish application correctness.
