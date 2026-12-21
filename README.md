@@ -188,6 +188,172 @@ npx skills add https://github.com/AI888995/ai-project-memory/tree/main/skill/ai-
 
 > Skill 安装目录与项目记忆目录是两个不同的位置。安装包只提供流程、规范、模板和脚本；每个项目的实际记忆仍然保存在该项目自己的根目录下。
 
+### 2.1 按 AI 工具复制安装提示词
+
+先在对应工具中打开需要管理的真实项目，再复制对应提示词发送给 AI。提示词使用固定的 V4.6 来源。也可以先下载 [V4.6 安装包](https://github.com/AI888995/ai-project-memory/raw/v4.6/releases/ai-project-memory-v4.6.zip)，解压后把完整目录的实际路径告诉 AI。
+
+以下优先采用项目级安装。目录内须保留 `SKILL.md`、`references/`、`assets/`、`scripts/`，并保留包内其他文件。安装后还要确认当前工具能加载技能。无法访问网络或本地文件时，先按界面提示导入完整包。云端会话须能访问同一份项目文件。
+
+#### Codex
+
+[工具说明](https://learn.chatgpt.com/docs/build-skills) · 项目级目录 `.agents/skills/ai-project-memory/`
+
+```text
+请在当前项目为 Codex 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .agents/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+优先检查项目级技能是否可发现，并在技能列表中验证。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### Claude Code
+
+[工具说明](https://code.claude.com/docs/en/skills) · 项目级目录 `.claude/skills/ai-project-memory/`
+
+```text
+请在当前项目为 Claude Code 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .claude/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+检查 CLAUDE.md，按需合并对 AGENTS.md 和共享记忆的简短引用。验证可用时可输入 /ai-project-memory。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### Cursor
+
+[工具说明](https://cursor.com/blog/typescript-sdk) · 项目级目录 `.cursor/skills/ai-project-memory/`
+
+```text
+请在当前项目为 Cursor 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .cursor/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+检查项目现有 Rules，按需合并共享记忆规则。验证技能列表或输入技能名称调用。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### Google Antigravity
+
+[工具说明](https://antigravity.google/docs/skills/) · 项目级目录 `.agents/skills/ai-project-memory/`
+
+```text
+请在当前项目为 Google Antigravity 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .agents/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+检查当前工作区技能是否可见，云端会话需确认该目录在实际运行的工作区内。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### DeepSeek Harness
+
+[工具说明](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) · 项目级目录 `.dsh/skills/ai-project-memory/`
+
+```text
+请在当前项目为 DeepSeek Harness 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .dsh/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+检查当前组合是否已启用技能注册与文件系统提供器。未启用时说明所需操作，不擅自修改全局配置。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### Qoder IDE / CLI
+
+[工具说明](https://docs.qoder.com/cli/Skills) · 项目级目录 `.qoder/skills/ai-project-memory/`
+
+```text
+请在当前项目为 Qoder IDE / CLI 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .qoder/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+检查项目级技能列表，可在对话中输入 / 查找技能。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### ZCode
+
+[工具说明](https://zcode.z.ai/cn/docs/skill) · 项目级目录 `.zcode/skills/ai-project-memory/`
+
+```text
+请在当前项目为 ZCode 安装 ai-project-memory V4.6。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或使用我提供的完整 ZIP。
+安装到 .zcode/skills/ai-project-memory/，保留所有配套文件。
+如已有同名技能，先比较版本与内容，保留现有内容并报告冲突。合并必要的项目规则，保留原有约束。
+检查设置中的技能列表，必要时刷新并启用。可用 $ 选择技能。
+安装后报告实际路径、加载验证结果和使用方法。无法访问源文件或无法验证时说明原因，提供手动步骤。暂不修改业务文件。
+```
+
+#### TRAE
+
+[工具说明](https://www.trae.ai/blog/trae_tutorial_0115)
+
+```text
+请帮我在 TRAE 安装并使用 ai-project-memory V4.6。
+安装包 https://github.com/AI888995/ai-project-memory/raw/v4.6/releases/ai-project-memory-v4.6.zip
+在设置中的 Rules & Skills / Skills 检查当前版本的导入入口。导入时核对完整目录和配套文件。若界面只能导入 SKILL.md，请保留完整包在可访问的位置并说明如何引用。
+保留完整的 references、assets、scripts 和 SKILL.md。已有同名技能时先核对，不覆盖。
+请报告是否实际导入、是否可用以及项目文件访问权限。需要我操作界面时给出具体步骤。暂不修改业务文件。
+```
+
+#### WorkBuddy
+
+[工具说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+```text
+请帮我在 WorkBuddy 安装并使用 ai-project-memory V4.6。
+安装包 https://github.com/AI888995/ai-project-memory/raw/v4.6/releases/ai-project-memory-v4.6.zip
+请说明如何在「技能 → 添加技能 → 上传技能」导入此 ZIP，并在当前会话启用。若你有权限操作该界面，可按授权协助导入。对话搜索安装仅适用于市场技能。
+保留完整的 references、assets、scripts 和 SKILL.md。已有同名技能时先核对，不覆盖。
+请报告是否实际导入、是否可用以及项目文件访问权限。需要我操作界面时给出具体步骤。暂不修改业务文件。
+```
+
+#### 千问办公（QwenWork）
+
+[工具说明](https://www.alibabacloud.com/help/zh/qwenwork/skills)
+
+```text
+请帮我在 千问办公（QwenWork） 安装并使用 ai-project-memory V4.6。
+安装包 https://github.com/AI888995/ai-project-memory/raw/v4.6/releases/ai-project-memory-v4.6.zip
+请检查当前版本的 Skills 安装入口，优先使用工作空间支持的方式。需要上传或全局安装时先说明范围，等我确认全局变更。核对完整配套文件和已启用状态。
+保留完整的 references、assets、scripts 和 SKILL.md。已有同名技能时先核对，不覆盖。
+请报告是否实际导入、是否可用以及项目文件访问权限。需要我操作界面时给出具体步骤。暂不修改业务文件。
+```
+
+#### 豆包办公 / 豆包工作
+
+```text
+请帮我在 豆包办公 / 豆包工作 安装并使用 ai-project-memory V4.6。
+安装包 https://github.com/AI888995/ai-project-memory/raw/v4.6/releases/ai-project-memory-v4.6.zip
+请先检查当前版本是否支持导入本地技能及访问项目目录。支持时按实际入口导入完整包并核验。不支持时告诉我如何解压并授权你读取 SKILL.md、references 和项目规则，按文档手动使用。
+保留完整的 references、assets、scripts 和 SKILL.md。已有同名技能时先核对，不覆盖。
+请报告是否实际导入、是否可用以及项目文件访问权限。需要我操作界面时给出具体步骤。暂不修改业务文件。
+```
+
+#### QoderWork
+
+```text
+请帮我在 QoderWork 安装并使用 ai-project-memory V4.6。
+安装包 https://github.com/AI888995/ai-project-memory/raw/v4.6/releases/ai-project-memory-v4.6.zip
+请检查当前版本是否支持本地技能导入和项目目录访问。支持时按实际入口导入完整包并核验。
+无法原生导入时，请说明如何解压并让你读取 SKILL.md 和相关 references。
+已有同名技能时先核对，不覆盖。请报告实际可用方式、文件路径和验证结果。
+需要我操作界面时给出具体步骤。暂不修改业务文件。
+```
+
+#### 其他工具或无法原生安装时
+
+```text
+请检查当前工具能否使用本地 Agent Skills。
+从 https://github.com/AI888995/ai-project-memory/tree/v4.6/skill/ai-project-memory 获取完整技能目录，或读取我提供的 V4.6 ZIP 解压目录。
+支持项目级安装时，使用当前工具实际支持的目录并保留所有配套文件。
+无法原生安装时，请读取 SKILL.md 和相关 references，并在现有项目规则中合并简短的读取指引。
+报告实际可用方式和限制，不覆盖已有规则，不修改业务文件。
+```
+
+安装与使用分两步。安装完成后，可发送下方“第一次使用”提示词初始化新项目。已有项目请使用“已有项目首次接入 / 从旧版升级”的提示词。切换工具时打开同一项目，再发送恢复提示词。项目记忆保存在项目的 `.ai-memory/` 中，工具必须有相应的读写权限。
+
 ### 3. 第一次使用：初始化项目
 
 打开你希望管理的真实项目目录，确保 AI 有相应的读写权限，然后发送以下指令：
